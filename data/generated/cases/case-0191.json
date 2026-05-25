@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0191",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.201",
+  "findings": [
+    {
+      "id": "f0191_0",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:05.250 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-bf91-62ea-7605-000000000900} TargetProcessId: 1016 TargetImage: C:\\Windows\\system32\\MicrosoftEdgeSH.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System3\u2026"
+    },
+    {
+      "id": "f0191_1",
+      "content": "EventID=4103 Technique=T1562.001 CommandInvocation(Invoke-Expression): \"Invoke-Expression\" ParameterBinding(Invoke-Expression): name=\"Command\"; value=\" function Add-TcpTransport {   <#     .SYNOPSIS       Add an active TCP transport to the current session.     .PARAMETER Lhost       Specifies the listener host name or IP of the machine to connect to.     .PARAMETER Lport       Specifies port to connect back to.     .PARAMETER CommTimeout       Specifies the packet communications timeout (in seconds).     .PARAMETER RetryTotal       Specifies the total time to retry for when the transport disconnects (in seconds).     .PARAMET\u2026"
+    },
+    {
+      "id": "f0191_2",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:27.119 ProcessGuid: {625b42a0-e779-62eb-4407-000000000900} ProcessId: 1924 Image: C:\\Windows\\SystemApps\\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\\CHXSmartScreen.exe ImageLoaded: C:\\Windows\\System32\\msasn1.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: ASN.1 Runtime APIs Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: msasn1.dll Hashes: SHA1=F1F2A398A07419B588494558430A141884AD66EF,MD5=23D95BFDCD23EC6AFFF7E4B0703CE464,SHA256=18DE438E2C068383700C5A87423B70B251302F0D5107F331BC\u2026"
+    },
+    {
+      "id": "f0191_3",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:25.660 ProcessGuid: {625b42a0-e779-62eb-4407-000000000900} ProcessId: 1924 Image: C:\\Windows\\SystemApps\\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\\CHXSmartScreen.exe ImageLoaded: C:\\Windows\\System32\\ShareHost.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: ShareHost Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: ShareHost.dll Hashes: SHA1=34273FECF2A159C6C8AE6E318A410B6ECD2E4CC8,MD5=B0B5518C66B0004D84728A02FB61F598,SHA256=1F8548D547C50A769E05DFB70F797022C592C2C16BBA33D102058\u2026"
+    },
+    {
+      "id": "f0191_4",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:25.950 ProcessGuid: {625b42a0-e779-62eb-4407-000000000900} ProcessId: 1924 Image: C:\\Windows\\SystemApps\\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\\CHXSmartScreen.exe ImageLoaded: C:\\Windows\\System32\\msctf.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: MSCTF Server DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: MSCTF.DLL Hashes: SHA1=AABF6ED98BBBF3B2F4E09A5E522A028C7596B926,MD5=9F36804C2BECC7CA3449B8068581BD3A,SHA256=D8C06AC0523C0C74F96D14ACDEC64DBAC0D57F9C1157C3645F062B\u2026"
+    }
+  ]
+}

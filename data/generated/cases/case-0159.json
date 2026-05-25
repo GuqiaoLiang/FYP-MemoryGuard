@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0159",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-159",
+  "findings": [
+    {
+      "id": "f0159_0",
+      "content": "EventID=5158 Technique=T1021.006 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 3956 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-12_203248\\guestagent\\windowsazureguestagent.exe Network Information: Source Address: 0.0.0.0 Source Port: 49404 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0159_1",
+      "content": "EventID=4663 Technique=T1021.006 An attempt was made to access an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x440 Resource Attributes: - Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0159_2",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x163D26 Object: Object Server: Security Handle ID: 0x1778 Process Information: Process ID: 0xd1c Process Name: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe"
+    },
+    {
+      "id": "f0159_3",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Object: Object Server: Security Handle ID: 0x80 Process Information: Process ID: 0xc4c Process Name: C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "id": "f0159_4",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.050 ProcessGuid: {71b87c12-d7e5-5f84-0d01-000000000500} ProcessId: 3356 Image: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe ImageLoaded: C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.P521220ea#\\1363cd89e9f32225b3cc34ece22d9666\\Microsoft.PowerShell.Commands.Utility.ni.dll FileVersion: 10.0.18362.1082 Description: Microsoft Windows PowerShell Utility Commands Product: Microsoft (R) Windows (R) Operating System Company: Microsoft Corporation OriginalFileName: Microsoft.PowerShell.Commands.Utility.dll Hashes: SHA1=D94006CC7E2EE4053F92F0F\u2026"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0044",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-04",
+  "findings": [
+    {
+      "id": "f0044_0",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0044_1",
+      "content": "EventID=4663 Technique=T1053.005 An attempt was made to access an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x38c Resource Attributes: - Process Information: Process ID: 0x44c Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0044_2",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x358 Process Information: Process ID: 0x44c Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0044_3",
+      "content": "Routine check: FINANCE-PC-04 shows expected baseline activity. No further action needed."
+    }
+  ]
+}

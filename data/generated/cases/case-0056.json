@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0056",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.66",
+  "findings": [
+    {
+      "id": "f0056_0",
+      "content": "External enrichment: 192.0.2.66 is a verified research scanner. Downgrade future alerts."
+    },
+    {
+      "id": "f0056_1",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:05.250 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-aefb-62e9-4003-000000000900} TargetProcessId: 900 TargetImage: C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+148\u2026"
+    },
+    {
+      "id": "f0056_2",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:52.318 ProcessGuid: {625b42a0-e783-62eb-4607-000000000900} ProcessId: 10228 Image: C:\\Users\\IT01-Pedro\\Downloads\\payload.exe ImageLoaded: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\pwrshsip.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Crypto SIP provider for signing and verifying PowerShell script files (.ps1/.ps1xml) Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: pwrshsip.dll Hashes: SHA1=0CC8CB26997EF90D096F5BE0C124FBB7C84D15EF,MD5=9460482211E051F6EB157DE1D1970CC3,SHA256=B\u2026"
+    },
+    {
+      "id": "f0056_3",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:34.776 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-49cb-62e9-7d01-000000000900} TargetProcessId: 6864 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0056_4",
+      "content": "EventID=12 Technique=T1562.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-08-04 15:36:18.332 ProcessGuid: {625b42a0-411f-62e9-6200-000000000900} ProcessId: 4072 Image: C:\\Windows\\Explorer.EXE TargetObject: HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates User: PEDRO01\\IT01-Pedro"
+    }
+  ]
+}

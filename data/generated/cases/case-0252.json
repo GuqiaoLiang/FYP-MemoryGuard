@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0252",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0252",
+  "findings": [
+    {
+      "id": "f0252_0",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:04.635 ProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700} ProcessId: 1072 Image: C:\\windows\\Explorer.EXE TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched"
+    },
+    {
+      "id": "f0252_1",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:04.650 SourceProcessGUID: {39e4a257-f132-5f8b-1000-000000000700} SourceProcessId: 944 SourceThreadId: 7644 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-f1b0-5f8b-9c00-000000000700} TargetProcessId: 3252 TargetImage: C:\\windows\\system32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+1a172|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19e3b|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19318|C:\\win\u2026"
+    },
+    {
+      "id": "f0252_2",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:05.963 SourceProcessGUID: {39e4a257-d4ad-5f8c-3303-000000000700} SourceProcessId: 4824 SourceThreadId: 4372 SourceImage: C:\\Windows\\System32\\rundll32.exe TargetProcessGUID: {39e4a257-f131-5f8b-0c00-000000000700} TargetProcessId: 756 TargetImage: C:\\windows\\system32\\lsass.exe GrantedAccess: 0x1410 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\System32\\comsvcs.dll+3c56f|C:\\Windows\\System32\\rundll32.exe+3bcf|C:\\Windows\\System32\\rundll32.exe+62d9|C:\\windows\\System32\\KERNEL32.DLL+17c24|C:\\wi\u2026"
+    },
+    {
+      "id": "f0252_3",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:05.838 ProcessGuid: {39e4a257-d445-5f8c-2c03-000000000700} ProcessId: 6100 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe TargetObject: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs"
+    }
+  ]
+}

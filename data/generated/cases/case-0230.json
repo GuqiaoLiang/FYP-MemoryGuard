@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0230",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-230",
+  "findings": [
+    {
+      "id": "f0230_0",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0230_1",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0230_2",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Windows\\System32\\WindowsPowershell\\v1.0\\powershell.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0230_3",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Windows\\System32\\WindowsPowershell\\v1.0\\powershell.exe Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

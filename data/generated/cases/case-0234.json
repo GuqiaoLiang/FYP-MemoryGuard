@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0234",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0234",
+  "findings": [
+    {
+      "id": "f0234_0",
+      "content": "EventID=11 Technique=T1003.001 File created: RuleName: - UtcTime: 2020-10-18 23:50:06.229 ProcessGuid: {39e4a257-f133-5f8b-3100-000000000700} ProcessId: 1556 Image: C:\\windows\\system32\\svchost.exe TargetFilename: C:\\Windows\\Prefetch\\RUNDLL32.EXE-B1101E56.pf CreationUtcTime: 2020-10-18 23:08:04.918"
+    },
+    {
+      "id": "f0234_1",
+      "content": "EventID=4689 Technique=T1003.001 A process has exited. Subject: Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: WORKGROUP Logon ID: 0x3E7 Process Information: Process ID: 0x118c Process Name: C:\\Windows\\System32\\SearchProtocolHost.exe Exit Status: 0x0"
+    },
+    {
+      "id": "f0234_2",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:04.635 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 4548 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-d445-5f8c-2a03-000000000700} TargetProcessId: 3980 TargetImage: C:\\Windows\\Raccine.exe GrantedAccess: 0x1400 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\Windows\\System32\\appresolver.dll+1c4d6|C:\\Windows\\System32\\appresolver.dll+22383|C:\\Windows\\System32\\appresolver.dll+1edcc|C:\\Windows\\System32\\appresolver.dll+1ecb7|C:\\wi\u2026"
+    },
+    {
+      "id": "f0234_3",
+      "content": "EventID=13 Technique=T1003.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2020-10-18 23:50:07.338 ProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700} ProcessId: 1072 Image: C:\\windows\\Explorer.EXE TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA Details: Binary Data"
+    }
+  ]
+}

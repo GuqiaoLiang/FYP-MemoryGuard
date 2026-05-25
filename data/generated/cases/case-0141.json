@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0141",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-141",
+  "findings": [
+    {
+      "id": "f0141_0",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:25:36.841 ProcessGuid: {029f9482-c02e-5f84-b500-000000000400} ProcessId: 5288 Image: C:\\Windows\\System32\\svchost.exe ImageLoaded: C:\\Windows\\System32\\perfctrs.dll FileVersion: 10.0.17763.1 (WinBuild.160101.0800) Description: Performance Counters Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: PERFCTRS.DLL Hashes: SHA1=F81D76B9C3499F8712FA6398554C10D389103930,MD5=27EAC9BA127C20BEEBF0BE4179ECC380,SHA256=28A8E73239C7556FD420A5A09A05CBD04C38230E0CBEAEF7D6874135261221EE,IMPHASH=E8B7A8ECDACB5ADA645B4DF7BF\u2026"
+    },
+    {
+      "id": "f0141_1",
+      "content": "EventID=12 Technique=T1021.006 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-13 04:26:28.658 ProcessGuid: {37c5a1b2-c0ce-5f84-3c00-000000000400} ProcessId: 2636 Image: C:\\windows\\system32\\svchost.exe TargetObject: HKCR"
+    },
+    {
+      "id": "f0141_2",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Object: Object Server: Security Handle ID: 0x2c8 Process Information: Process ID: 0x988 Process Name: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe"
+    },
+    {
+      "id": "f0141_3",
+      "content": "EventID=4690 Technique=T1021.006 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Source Handle Information: Source Handle ID: 0x434 Source Process ID: 0x834 New Handle Information: Target Handle ID: 0x9fc Target Process ID: 0x4"
+    }
+  ]
+}

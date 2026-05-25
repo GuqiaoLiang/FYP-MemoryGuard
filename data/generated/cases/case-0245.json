@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0245",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.55",
+  "findings": [
+    {
+      "id": "f0245_0",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:18.917 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-410a-62e9-2900-000000000900} TargetProcessId: 1532 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0245_1",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:10.337 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-bf2f-62ea-6705-000000000900} TargetProcessId: 8156 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0245_2",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:15.424 SourceProcessGUID: {625b42a0-6b35-62e9-1200-000000000900} SourceProcessId: 888 SourceThreadId: 3696 SourceImage: C:\\Windows\\system32\\svchost.exe TargetProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} TargetProcessId: 1048 TargetImage: C:\\Windows\\System32\\VBoxService.exe GrantedAccess: 0x1000 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+6a685|c:\\windows\\system32\\lsm.dll+111b6|C:\\Windows\\System32\\RPCRT4.dll+76963|C:\\Windows\\System32\\RPCRT4.dll+da036|C:\\Windows\\System32\\RPCRT4.dll+37a5c|C:\\Windo\u2026"
+    },
+    {
+      "id": "f0245_3",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:05.228 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-410c-62e9-3500-000000000900} TargetProcessId: 2012 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0245_4",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:49.992 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-469f-62e9-f000-000000000900} TargetProcessId: 6648 TargetImage: C:\\Windows\\system32\\DllHost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    }
+  ]
+}

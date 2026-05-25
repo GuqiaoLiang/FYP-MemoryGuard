@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0260",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-00",
+  "findings": [
+    {
+      "id": "f0260_0",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Handle ID: 0x1f8 Process Information: Process ID: 0x18a0 Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0260_1",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0260_2",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0260_3",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\system32\\csrss.exe GrantedAccess=0x1fffff Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

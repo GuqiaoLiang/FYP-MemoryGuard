@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0278",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-18",
+  "findings": [
+    {
+      "id": "f0278_0",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\wevtutil.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0278_1",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngen.exe ImageLoaded=C:\\Windows\\System32\\advapi32.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0278_2",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0278_3",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\NGenTask.exe SourceImage=C:\\windows\\system32\\conhost.exe GrantedAccess=0x1fffff Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0278_4",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

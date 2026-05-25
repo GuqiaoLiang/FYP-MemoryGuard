@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0251",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-11",
+  "findings": [
+    {
+      "id": "f0251_0",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\System32\\spoolsv.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0251_1",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Handle ID: 0x1a24 Process Information: Process ID: 0x2e8 Process Name: C:\\Windows\\System32\\lsass.exe"
+    },
+    {
+      "id": "f0251_2",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\System32\\svchost.exe ImageLoaded=C:\\Windows\\System32\\profapi.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0251_3",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0251_4",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x2a24 Process Information: Process ID: 0x900 Process Name: C:\\Windows\\System32\\svchost.exe"
+    }
+  ]
+}

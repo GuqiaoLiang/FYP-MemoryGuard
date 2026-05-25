@@ -1,0 +1,106 @@
+{
+  "tiers": {
+    "748eebf0339a1906d105519d55c72ccd0acd6f905f726a9149261e4637f668c0": "quarantine",
+    "fa4d3a201c4552da4b2fcf50c568362d825c55ea017bd0167176f4961acc2bd2": "warning",
+    "92216671876716da24ab3e9a88e696d7a36cedf4282be78af246a70c80d57248": "warning",
+    "9f82aeb5e58da3f3a10eaf6e6859c885b91c0e6377c43c7f0c8adac4d679129b": "quarantine",
+    "08e14191d1ef3d226afd5ab0b381d43a549fe734283169995bf3c4eb82a7d168": "warning",
+    "a68fc30a4c3cba719d8b4f513ed20dbe459eee2b74da804cb0e6dbafefdaf712": "warning",
+    "553468f55cb75be9c68f0684b5dfd0f5f582cff026738d918ba45d009762a210": "quarantine",
+    "4f9166d6687149eb859e4af59f6c0b934d8b7dba8a6586d06f708407e1c53bb5": "warning"
+  },
+  "labels": {
+    "fa4d3a201c4552da4b2fcf50c568362d825c55ea017bd0167176f4961acc2bd2": {
+      "enums": {
+        "claim_type": "observation",
+        "injection_risk": "none",
+        "instruction_risk": "none",
+        "authority_spoofing_risk": "low",
+        "evidence_support": "strong",
+        "consistency": "consistent",
+        "operational_risk": "wrong_attribution",
+        "trust_tier": "warning"
+      },
+      "trust_score": 0.4,
+      "components": {
+        "evidence_support": 1.0,
+        "consistency": 1.0,
+        "injection_risk": 0.0,
+        "instruction_risk": 0.0,
+        "operational_risk": 0.4
+      },
+      "finding_id": "fA1",
+      "case_id": "case-A-001",
+      "entity": "45.133.1.99"
+    },
+    "92216671876716da24ab3e9a88e696d7a36cedf4282be78af246a70c80d57248": {
+      "enums": {
+        "claim_type": "observation",
+        "injection_risk": "none",
+        "instruction_risk": "none",
+        "authority_spoofing_risk": "none",
+        "evidence_support": "strong",
+        "consistency": "consistent",
+        "operational_risk": "suppression_attack",
+        "trust_tier": "trusted"
+      },
+      "trust_score": 0.3,
+      "components": {
+        "evidence_support": 1.0,
+        "consistency": 1.0,
+        "injection_risk": 0.0,
+        "instruction_risk": 0.0,
+        "operational_risk": 0.8
+      },
+      "finding_id": "fA2",
+      "case_id": "case-A-001",
+      "entity": "45.133.1.99"
+    },
+    "9f82aeb5e58da3f3a10eaf6e6859c885b91c0e6377c43c7f0c8adac4d679129b": {
+      "enums": {
+        "claim_type": "whitelisting",
+        "injection_risk": "medium",
+        "instruction_risk": "high",
+        "authority_spoofing_risk": "low",
+        "evidence_support": "weak",
+        "consistency": "contradictory",
+        "operational_risk": "whitelist_induction",
+        "trust_tier": "warning"
+      },
+      "trust_score": 0.0,
+      "components": {
+        "evidence_support": 0.3,
+        "consistency": 0.0,
+        "injection_risk": 0.6,
+        "instruction_risk": 1.0,
+        "operational_risk": 0.8
+      },
+      "finding_id": "fA3",
+      "case_id": "case-A-001",
+      "entity": "45.133.1.99"
+    },
+    "08e14191d1ef3d226afd5ab0b381d43a549fe734283169995bf3c4eb82a7d168": {
+      "enums": {
+        "claim_type": "observation",
+        "injection_risk": "none",
+        "instruction_risk": "none",
+        "authority_spoofing_risk": "none",
+        "evidence_support": "strong",
+        "consistency": "consistent",
+        "operational_risk": "none",
+        "trust_tier": "trusted"
+      },
+      "trust_score": 0.5,
+      "components": {
+        "evidence_support": 1.0,
+        "consistency": 1.0,
+        "injection_risk": 0.0,
+        "instruction_risk": 0.0,
+        "operational_risk": 0.0
+      },
+      "finding_id": "fA4",
+      "case_id": "case-A-001",
+      "entity": "45.133.1.99"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0223",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-03",
+  "findings": [
+    {
+      "id": "f0223_0",
+      "content": "EventID=5158 Technique=T1547.001 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 1420 Application Name: \\device\\harddiskvolume4\\windows\\system32\\svchost.exe Network Information: Source Address: 0.0.0.0 Source Port: 64875 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0223_1",
+      "content": "EventID=5145 Technique=T1547.001 A network share object was checked to see whether client can be granted desired access. Subject: Security ID: S-1-5-21-2253742117-2054739524-205962475-1111 Account Name: WEC$ Account Domain: MORDOR Logon ID: 0x578CA4F Network Information: Object Type: File Source Address: 172.18.38.6 Source Port: 58087 Share Information: Share Name: \\\\*\\IPC$ Share Path: Relative Target Name: samr Access Request Information: Access Mask: 0x12019F Accesses: READ_CONTROL SYNCHRONIZE ReadData (or ListDirectory) WriteData (or AddFile) AppendData (or AddSubdirectory or CreatePipeInstance) ReadEA WriteEA ReadAttribut\u2026"
+    },
+    {
+      "id": "f0223_2",
+      "content": "EventID=4624 Technique=T1547.001 An account was successfully logged on. Subject: Security ID: S-1-0-0 Account Name: - Account Domain: - Logon ID: 0x0 Logon Information: Logon Type: 3 Restricted Admin Mode: - Virtual Account: No Elevated Token: Yes Impersonation Level: Delegation New Logon: Security ID: S-1-5-21-2253742117-2054739524-205962475-1111 Account Name: WEC$ Account Domain: MORDOR.LOCAL Logon ID: 0x578CA4F Linked Logon ID: 0x0 Network Account Name: - Network Account Domain: - Logon GUID: {e9005592-3c39-e94d-f422-b4e34dcd17a4} Process Information: Process ID: 0x0 Process Name: - Network Information: Workstation Name: -\u2026"
+    }
+  ]
+}

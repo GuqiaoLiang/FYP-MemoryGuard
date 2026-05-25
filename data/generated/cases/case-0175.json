@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0175",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.185",
+  "findings": [
+    {
+      "id": "f0175_0",
+      "content": "EventID=5154 Technique=T1059.001 The Windows Filtering Platform has permitted an application or service to listen on a port for incoming connections. Application Information: Process ID: 4 Application Name: System Network Information: Source Address: :: Source Port: 8000 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Listen Layer Run-Time ID: 42"
+    },
+    {
+      "id": "f0175_1",
+      "content": "EventID=13 Technique=T1059.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2020-11-02 09:13:00.664 ProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700} ProcessId: 1072 Image: C:\\windows\\Explorer.EXE TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel\\ReaderRevisionInfo\\A972977C-95EC-9F21-DCC4-595CA3A0E033 Details: Binary Data"
+    },
+    {
+      "id": "f0175_2",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:05.524 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 11428 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-41a0-5f9a-2d36-000000000700} TargetProcessId: 13264 TargetImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess: 0x1400 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\Windows\\System32\\appresolver.dll+1c4d6|C:\\Windows\\System32\\appresolver.dll+22383|C:\\Windows\\System32\\appresolver.dll+1edcc|C:\\Windows\u2026"
+    },
+    {
+      "id": "f0175_3",
+      "content": "EventID=12 Technique=T1059.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-11-02 09:13:01.149 ProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700} ProcessId: 1072 Image: C:\\windows\\Explorer.EXE TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:00000000004902B2"
+    }
+  ]
+}

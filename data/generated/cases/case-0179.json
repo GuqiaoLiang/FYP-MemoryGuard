@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0179",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-19",
+  "findings": [
+    {
+      "id": "f0179_0",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0179_1",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\ProvTool.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0179_2",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

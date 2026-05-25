@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0215",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-15",
+  "findings": [
+    {
+      "id": "f0215_0",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0215_1",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-21-4228717743-1032521047-1810997296-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x10AC67 Object: Object Server: Security Handle ID: 0x2adc Process Information: Process ID: 0xa4c Process Name: C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe"
+    },
+    {
+      "id": "f0215_2",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

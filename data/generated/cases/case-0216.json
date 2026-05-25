@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0216",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0216",
+  "findings": [
+    {
+      "id": "f0216_0",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.916 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\KernelBase.dll FileVersion: 10.0.18362.1139 (WinBuild.160101.0800) Description: Windows NT BASE API Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: Kernelbase.dll Hashes: SHA1=48B3741C6497B40F71868EFAAA9EB7A224CB8060,MD5=AEE6D39564EEB18A90C3160215941B46,SHA256=6733FEEA211EA651B5DF46D391825D7861126546AE80A42A4C1E7B1ABD0E4DA5,IMPHASH=16003AF8\u2026"
+    },
+    {
+      "id": "f0216_1",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:04.650 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 4688 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-d445-5f8c-2a03-000000000700} TargetProcessId: 3980 TargetImage: C:\\Windows\\Raccine.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\SYSTEM32\\TWINAPI.dll+6d4c|C:\\windows\\system32\\twinui.pcshell.dll+20880|C:\\windows\\system32\\twinui.pcshell.dll+20082|C:\\windows\\system32\\twinui.dll+1780b|C:\\window\u2026"
+    },
+    {
+      "id": "f0216_2",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.885 ProcessGuid: {39e4a257-d445-5f8c-2c03-000000000700} ProcessId: 6100 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe ImageLoaded: C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Pae3498d9#\\0f1e626fa4479bdc8c1d24fc5b9ff36e\\Microsoft.PowerShell.Commands.Management.ni.dll FileVersion: 10.0.18362.1 Description: Microsoft Windows PowerShell Management Commands Product: Microsoft (R) Windows (R) Operating System Company: Microsoft Corporation OriginalFileName: Microsoft.PowerShell.Commands.Management.dll Hashes: SHA1\u2026"
+    },
+    {
+      "id": "f0216_3",
+      "content": "EventID=4663 Technique=T1003.001 An attempt was made to access an object. Subject: Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment Handle ID: 0x8fc Resource Attributes: - Process Information: Process ID: 0x17d4 Process Name: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0216_4",
+      "content": "EventID=4658 Technique=T1003.001 The handle to an object was closed. Subject : Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Handle ID: 0x170 Process Information: Process ID: 0x12d8 Process Name: C:\\Windows\\System32\\rundll32.exe"
+    }
+  ]
+}

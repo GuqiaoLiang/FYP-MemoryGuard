@@ -71,7 +71,6 @@ import LLMProvidersTab from '../components/settings/LLMProvidersTab'
 import ModelAssignmentTab from '../components/settings/ModelAssignmentTab'
 import AIOperationsTab from '../components/settings/AIOperationsTab'
 import PlatformDatabaseTab from '../components/settings/PlatformDatabaseTab'
-import CostAnalytics from './CostAnalytics'
 
 interface TabPanelProps {
   children?: React.ReactNode
@@ -1905,11 +1904,6 @@ export default function Settings() {
                 </Button>
               </DialogActions>
             </Dialog>
-
-            <Box sx={{ mt: 4 }}>
-              <Divider sx={{ mb: 3 }} />
-              <CostAnalytics />
-            </Box>
 
             {/* GH #136 — mempalace is hidden from MCP servers list because it's
                  always-on, so its health surfaces here on General. */}

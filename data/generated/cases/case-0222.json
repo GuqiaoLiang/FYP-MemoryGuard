@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0222",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-222",
+  "findings": [
+    {
+      "id": "f0222_0",
+      "content": "EventID=4674 Technique=T1021.006 An operation was attempted on a privileged object. Subject: Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Object: Object Server: Security Object Type: Mutant Object Name: \\BaseNamedObjects\\SM0:3148:304:WilStaging_02 Object Handle: 0x220 Process Information: Process ID: 0xc4c Process Name: C:\\Windows\\System32\\conhost.exe Requested Operation: Desired Access: DELETE READ_CONTROL WRITE_DAC WRITE_OWNER SYNCHRONIZE Query mutant state Privileges: SeTakeOwnershipPrivilege"
+    },
+    {
+      "id": "f0222_1",
+      "content": "EventID=4663 Technique=T1021.006 An attempt was made to access an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x3d4 Resource Attributes: - Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0222_2",
+      "content": "EventID=4656 Technique=T1021.006 A handle to an object was requested. Subject: Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment Handle ID: 0x44c Resource Attributes: - Process Information: Process ID: 0xb70 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Transaction ID: {00000000-0000-0000-0000-000000000000} Accesses: READ_CONTROL Query key value Enumerate sub-keys Notify about changes to \u2026"
+    },
+    {
+      "id": "f0222_3",
+      "content": "EventID=600 Technique=T1021.006 Provider \"FileSystem\" is Started.  Details:  ProviderName=FileSystem NewProviderState=Started SequenceNumber=7 HostName=Default Host HostVersion=5.1.18362.752 HostId=6a9cd99a-65a9-4d55-bad0-83675bbe8a36 HostApplication=C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe EngineVersion= RunspaceId= PipelineId= CommandName= CommandType= ScriptName= CommandPath= CommandLine="
+    }
+  ]
+}

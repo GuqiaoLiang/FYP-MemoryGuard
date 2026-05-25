@@ -39,7 +39,6 @@ from api import (
     attack_router,
     agents_router,
     custom_integrations_router,
-    storage_status_router,
     ai_decisions_router,
     logs_router,
     workflows_router,
@@ -49,54 +48,26 @@ from api import (
     llm_providers_router,
     ai_config_router,
 )
-from api.local_services import router as local_services_router
 from api.integrations_compatibility import router as compatibility_router
 from api.ingestion import router as ingestion_router
-from api.timeline import router as timeline_router
+from api.experiments import router as experiments_router
+from api.memory_explorer import router as memory_explorer_router
 from api.graph import router as graph_router
-from api.vstrike import router as vstrike_router
 from api.custom_agents import router as custom_agents_router
 
-# Enhanced case management routers
-from api.case_templates import router as case_templates_router
+# Case management routers
 from api.case_metrics import router as case_metrics_router
 from api.case_search import router as case_search_router
-from api.webhooks import router as webhooks_router
-from api.sla_policies import router as sla_policies_router
-
-# Darktrace inbound webhook receiver
-from api.darktrace_webhook import router as darktrace_webhook_router
-
-# Cloudflare Cloudy inbound webhook receiver (gated; see CLOUDY_INGESTION_ENABLED)
-from api.cloudflare_webhooks import (
-    router as cloudflare_webhooks_router,
-    cloudy_ingestion_enabled,
-)
 
 # Authentication routers
 from api.auth import router as auth_router
 from api.users import router as users_router
 
-# JIRA export router
-from api.jira_export import router as jira_export_router
-
-# Analytics router
-from api.analytics import router as analytics_router
-
 # Detection Rules router
 from api.detection_rules import router as detection_rules_router
 
-# Orchestrator router
-from api.orchestrator import router as orchestrator_router
-
-# Federation router (federated monitoring of external SIEM/EDR sources)
-from api.federation import router as federation_router
-
 # Budgets (Bifrost VK config + live quota — #186)
 from api.budgets import router as budgets_router
-
-# Kafka ingestion router
-from api.kafka import router as kafka_router
 
 from core.rate_limit import rate_limit_dependency
 from monitoring import init_sentry, PROMETHEUS_AVAILABLE, get_metrics_response
@@ -195,20 +166,15 @@ if PROMETHEUS_AVAILABLE:
 app.include_router(auth_router, prefix="/api/auth", tags=["authentication"])
 app.include_router(users_router, prefix="/api/users", tags=["users"])
 
-# JIRA export
-app.include_router(jira_export_router, prefix="/api", tags=["jira-export"])
-
-# Analytics
-app.include_router(analytics_router, prefix="/api", tags=["analytics"])
-# Budgets — same prefix as analytics so /api/analytics/budget* lives next
-# to /api/analytics/cost. The router itself owns the /analytics path
-# segment per its endpoint definitions.
+# Budgets
 app.include_router(budgets_router, prefix="/api", tags=["budgets"])
 
 # Core API endpoints
 app.include_router(findings_router, prefix="/api/findings", tags=["findings"])
 app.include_router(cases_router, prefix="/api/cases", tags=["cases"])
 app.include_router(mcp_router, prefix="/api/mcp", tags=["mcp"])
+app.include_router(experiments_router, prefix="/api/experiments", tags=["experiments"])
+app.include_router(memory_explorer_router, prefix="/api/memory", tags=["memory"])
 app.include_router(
     claude_router,
     prefix="/api/claude",
@@ -234,15 +200,9 @@ app.include_router(
 )
 app.include_router(skills_router, prefix="/api/skills", tags=["skills"])
 app.include_router(ingestion_router, prefix="/api/ingest", tags=["ingestion"])
-app.include_router(vstrike_router, prefix="/api/integrations/vstrike", tags=["vstrike"])
-app.include_router(storage_status_router, prefix="/api/storage", tags=["storage"])
 app.include_router(ai_decisions_router, prefix="/api/ai", tags=["ai-decisions"])
-app.include_router(timeline_router, prefix="/api/timeline", tags=["timeline"])
 app.include_router(graph_router, prefix="/api/graph", tags=["graph"])
 app.include_router(logs_router, prefix="/api/logs", tags=["logs"])
-app.include_router(
-    local_services_router, prefix="/api/services", tags=["local-services"]
-)
 app.include_router(
     detection_rules_router, prefix="/api/detection-rules", tags=["detection-rules"]
 )
@@ -251,49 +211,11 @@ app.include_router(
 app.include_router(workflows_router, prefix="/api", tags=["workflows"])
 app.include_router(approvals_router, prefix="/api", tags=["approvals"])
 
-# Autonomous orchestrator
-app.include_router(
-    orchestrator_router, prefix="/api/orchestrator", tags=["orchestrator"]
-)
-# Federated monitoring (per-source SIEM/EDR pull driven by federation_sources)
-app.include_router(
-    federation_router, prefix="/api/federation", tags=["federation"]
-)
-app.include_router(kafka_router)
-
-# Enhanced case management routers
-app.include_router(
-    case_templates_router, prefix="/api/cases/templates", tags=["case-templates"]
-)
+# Case management routers
 app.include_router(
     case_metrics_router, prefix="/api/cases/metrics", tags=["case-metrics"]
 )
 app.include_router(case_search_router, prefix="/api/cases/search", tags=["case-search"])
-app.include_router(webhooks_router, prefix="/api/webhooks", tags=["webhooks"])
-# Darktrace inbound webhook receiver — only mount when explicitly enabled.
-# env.example and docs/integrations/DARKTRACE.md document DARKTRACE_ENABLED
-# as the on/off toggle; leaving it unset must leave the receiver off.
-if os.environ.get("DARKTRACE_ENABLED", "false").lower() == "true":
-    app.include_router(
-        darktrace_webhook_router,
-        prefix="/api/webhooks/darktrace",
-        tags=["darktrace"],
-    )
-
-# Cloudflare Cloudy webhook — only mount when explicitly enabled. Hard-off by
-# default since the upstream API contract is not yet stable; flip
-# CLOUDY_INGESTION_ENABLED=true (or system_config cloudflare.cloudy.enabled)
-# once the partnership confirms the wire format. The endpoint itself also
-# checks the flag at request time, so even a misconfigured mount fails closed.
-if cloudy_ingestion_enabled():
-    app.include_router(
-        cloudflare_webhooks_router,
-        prefix="/api/webhooks/cloudflare",
-        tags=["cloudflare"],
-    )
-app.include_router(
-    sla_policies_router, prefix="/api/sla-policies", tags=["sla-policies"]
-)
 
 
 @app.on_event("startup")

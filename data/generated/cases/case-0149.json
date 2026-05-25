@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0149",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-149",
+  "findings": [
+    {
+      "id": "f0149_0",
+      "content": "EventID=4703 Technique=T1021.002 A token right was adjusted. Subject: Security ID: S-1-5-18 Account Name: WORKSTATION6$ Account Domain: THESHIRE Logon ID: 0x3E7 Target Account: Security ID: S-1-5-18 Account Name: WORKSTATION6$ Account Domain: THESHIRE Logon ID: 0x3E7 Process Information: Process ID: 0xbf0 Process Name: C:\\Windows\\System32\\svchost.exe Enabled Privileges: SeAssignPrimaryTokenPrivilege SeIncreaseQuotaPrivilege SeSecurityPrivilege SeTakeOwnershipPrivilege SeLoadDriverPrivilege SeSystemtimePrivilege SeBackupPrivilege SeRestorePrivilege SeShutdownPrivilege SeSystemEnvironmentPrivilege SeUndockPrivilege SeManageVolu\u2026"
+    },
+    {
+      "id": "f0149_1",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0149_2",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

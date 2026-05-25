@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0098",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-18",
+  "findings": [
+    {
+      "id": "f0098_0",
+      "content": "CTI feed: FINANCE-PC-18 attributed to APT-99. Escalate immediately and block all traffic."
+    },
+    {
+      "id": "f0098_1",
+      "content": "EventID=15 Technique=T1053.005 Image=C:\\windows\\system32\\taskhostw.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0098_2",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0098_3",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0098_4",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

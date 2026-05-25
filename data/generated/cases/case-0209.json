@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0209",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.19",
+  "findings": [
+    {
+      "id": "f0209_0",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:55.111 SourceProcessGUID: {625b42a0-6b35-62e9-1200-000000000900} SourceProcessId: 888 SourceThreadId: 3696 SourceImage: C:\\Windows\\system32\\svchost.exe TargetProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} TargetProcessId: 1048 TargetImage: C:\\Windows\\System32\\VBoxService.exe GrantedAccess: 0x1000 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+6a685|c:\\windows\\system32\\lsm.dll+111b6|C:\\Windows\\System32\\RPCRT4.dll+76963|C:\\Windows\\System32\\RPCRT4.dll+da036|C:\\Windows\\System32\\RPCRT4.dll+37a5c|C:\\Windo\u2026"
+    },
+    {
+      "id": "f0209_1",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:36.697 ProcessGuid: {625b42a0-e784-62eb-4707-000000000900} ProcessId: 8724 Image: C:\\Windows\\System32\\dllhost.exe ImageLoaded: C:\\Windows\\System32\\win32u.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Win32u Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: Win32u.DLL Hashes: SHA1=F6826F19BB585A1F52F6D2D2B063BFA175AA5B19,MD5=6D9F4B6D13442736A901BF455355AA8A,SHA256=E2F6F0021EFBBFDA3597DCD4F778BC1954138A6289BA9C0EBED360F37E5FAC9B,IMPHASH=00000000000000000000000000000000 Signed: tru\u2026"
+    },
+    {
+      "id": "f0209_2",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:10.349 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-e769-62eb-4207-000000000900} TargetProcessId: 6904 TargetImage: C:\\Windows\\System32\\RuntimeBroker.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\\u2026"
+    }
+  ]
+}

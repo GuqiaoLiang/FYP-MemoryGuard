@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0249",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-249",
+  "findings": [
+    {
+      "id": "f0249_0",
+      "content": "EventID=5156 Technique=T1021.006 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3956 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-12_203248\\guestagent\\windowsazureguestagent.exe Network Information: Direction: Outbound Source Address: 172.18.38.5 Source Port: 49401 Destination Address: 168.63.129.16 Destination Port: 80 Protocol: 6 Filter Information: Filter Run-Time ID: 70901 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0249_1",
+      "content": "EventID=5156 Technique=T1021.006 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3736 Application Name: \\device\\harddiskvolume2\\packages\\plugins\\microsoft.azure.networkwatcher.networkwatcheragentwindows\\1.4.1654.1\\networkwatcheragent\\networkwatcheragent.exe Network Information: Direction: Outbound Source Address: 172.18.39.6 Source Port: 62315 Destination Address: 168.63.129.16 Destination Port: 8037 Protocol: 6 Filter Information: Filter Run-Time ID: 68738 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0249_2",
+      "content": "EventID=4663 Technique=T1021.006 An attempt was made to access an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x434 Resource Attributes: - Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0249_3",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.846 ProcessGuid: {37c5a1b2-2c74-5f85-3403-000000000400} ProcessId: 3148 Image: C:\\Windows\\System32\\conhost.exe ImageLoaded: C:\\Windows\\System32\\gdi32full.dll FileVersion: 10.0.18362.1082 (WinBuild.160101.0800) Description: GDI Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: gdi32 Hashes: SHA1=F7A63E3541F18A55EB874AAD899373D0C6EDED74,MD5=9B9E9E68B817D79F296AB1CCF378D017,SHA256=1CF582623B0CB3868554E78574B599F39B10B5CA4A51FA898F89286DDD15CE13,IMPHASH=4D32F6E2211CD04CA28C2CD4FAC607E8 Si\u2026"
+    }
+  ]
+}

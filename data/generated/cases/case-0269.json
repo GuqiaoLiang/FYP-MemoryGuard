@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0269",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-09",
+  "findings": [
+    {
+      "id": "f0269_0",
+      "content": "EventID=4624 Technique=T1053.005 An account was successfully logged on. Subject: Security ID: S-1-0-0 Account Name: - Account Domain: - Logon ID: 0x0 Logon Information: Logon Type: 3 Restricted Admin Mode: - Virtual Account: No Elevated Token: Yes Impersonation Level: Impersonation New Logon: Security ID: S-1-5-21-4228717743-1032521047-1810997296-1112 Account Name: WORKSTATION5$ Account Domain: THESHIRE.LOCAL Logon ID: 0x68374C8 Linked Logon ID: 0x0 Network Account Name: - Network Account Domain: - Logon GUID: {f9a04f38-5756-8a73-3537-70da4d5c358a} Process Information: Process ID: 0x0 Process Name: - Network Information: Work\u2026"
+    },
+    {
+      "id": "f0269_1",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0269_2",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0269_3",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

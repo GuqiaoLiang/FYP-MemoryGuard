@@ -21,6 +21,20 @@ from secrets_manager import get_secret, set_secret
 _SUMMARIZATION_DEFAULT = "claude-sonnet-4-20250514"
 
 
+def _apply_model_override(model: str) -> str:
+    """Force every outbound Anthropic-format request onto a single model id.
+
+    When ``ANTHROPIC_MODEL_OVERRIDE`` is set, it replaces whatever model the
+    call site requested. This exists for the case where ``ANTHROPIC_BASE_URL``
+    points the Anthropic SDK at an Anthropic-compatible provider whose model
+    names differ from Claude's — e.g. DeepSeek's ``/anthropic`` endpoint,
+    which only accepts ``deepseek-v4-pro`` / ``deepseek-v4-flash`` and would
+    404 on the hardcoded ``claude-*`` ids scattered through this service.
+    Unset (the default) → the requested model is used unchanged.
+    """
+    return os.getenv("ANTHROPIC_MODEL_OVERRIDE") or model
+
+
 def _resolve_summarization_model() -> str:
     try:
         from services.model_registry import get_registry
@@ -1382,7 +1396,7 @@ Provide a structured summary preserving all critical context."""
         prompt = self._build_summary_prompt(conversation_text)
 
         # GH #89: use ai_model_configs['summarization'] when caller didn't pin one.
-        model = model or _resolve_summarization_model()
+        model = _apply_model_override(model or _resolve_summarization_model())
 
         try:
             logger.info(
@@ -1426,7 +1440,7 @@ Provide a structured summary preserving all critical context."""
         prompt = self._build_summary_prompt(conversation_text)
 
         # GH #89: use ai_model_configs['summarization'] when caller didn't pin one.
-        model = model or _resolve_summarization_model()
+        model = _apply_model_override(model or _resolve_summarization_model())
 
         try:
             logger.info(
@@ -2511,7 +2525,7 @@ Provide a structured summary preserving all critical context."""
             # Make API call
             # Note: Claude 4.5 requires using only temperature OR top_p, not both
             api_kwargs = {
-                "model": model,
+                "model": _apply_model_override(model),
                 "max_tokens": max_tokens,
                 "messages": messages,
             }
@@ -2737,7 +2751,7 @@ Provide a structured summary preserving all critical context."""
 
                     # Get final response
                     api_kwargs = {
-                        "model": model,
+                        "model": _apply_model_override(model),
                         "max_tokens": max_tokens,
                         "messages": messages,
                     }
@@ -3134,7 +3148,7 @@ Provide a structured summary preserving all critical context."""
                 }
 
             api_kwargs = {
-                "model": model,
+                "model": _apply_model_override(model),
                 "max_tokens": max_tokens,
                 "messages": messages,
             }
@@ -3380,7 +3394,19 @@ Provide a structured summary preserving all critical context."""
                     if len(last_tool_calls) > 5:
                         last_tool_calls.pop(0)
 
-                    yield {"type": "text", "content": "\n\n[Processing tools...]\n"}
+                    # Surface which tools are being called so the UI can name
+                    # them instead of showing an opaque "[Processing tools...]"
+                    # placeholder. Keep a text fallback for stream consumers
+                    # that don't yet handle the structured event.
+                    tools_invoked = [
+                        {
+                            "name": getattr(b, "name", "unknown"),
+                            "input": getattr(b, "input", {}),
+                        }
+                        for b in accumulated_content
+                        if hasattr(b, "type") and b.type == "tool_use"
+                    ]
+                    yield {"type": "tool_use", "tools": tools_invoked}
 
                     # Route each tool call to the correct processor (backend or MCP)
                     tool_results = await self._process_mixed_tool_use(
@@ -3762,7 +3788,7 @@ Provide only the JSON, no additional text."""
             "system_prompt": effective_system,
             "allowed_tools": tools,
             "max_turns": max_turns,
-            "model": model,
+            "model": _apply_model_override(model),
         }
         if mcp_servers:
             agent_options_kwargs["mcp_servers"] = mcp_servers

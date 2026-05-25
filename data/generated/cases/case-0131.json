@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0131",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-131",
+  "findings": [
+    {
+      "id": "f0131_0",
+      "content": "EventID=7 Technique=T1021.002 Image=C:\\Windows\\System32\\conhost.exe ImageLoaded=C:\\Windows\\System32\\msvcrt.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0131_1",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0131_2",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Windows\\System32\\WindowsPowershell\\v1.0\\powershell.exe Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

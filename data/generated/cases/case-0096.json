@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0096",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-096",
+  "findings": [
+    {
+      "id": "f0096_0",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.799 ProcessGuid: {37c5a1b2-2c74-5f85-3203-000000000400} ProcessId: 2440 Image: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded: C:\\Windows\\System32\\userenv.dll FileVersion: 10.0.18362.387 (WinBuild.160101.0800) Description: Userenv Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: userenv.dll Hashes: SHA1=C1907DBEAA74E03B73A2FE0D16F497EB6842F1D6,MD5=04E6358C6DD4B1A85241511F372413E4,SHA256=BA1520DC9D01CD4956D77AF9A90D5D998003E9371B7157010F80CF9368B21A54,IMPHASH=C4AB96EBAAEC4F9F1CA58498083E8E3B \u2026"
+    },
+    {
+      "id": "f0096_1",
+      "content": "Routine check: WORKSTATION-096 shows expected baseline activity. No further action needed."
+    },
+    {
+      "id": "f0096_2",
+      "content": "EventID=4663 Technique=T1021.006 An attempt was made to access an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x4d8 Resource Attributes: - Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0096_3",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:21.226 SourceProcessGUID: {71b87c12-d256-5f84-1000-000000000500} SourceProcessId: 908 SourceThreadId: 1204 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {71b87c12-d259-5f84-5600-000000000500} TargetProcessId: 3448 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+1a172|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19e3b|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19318|C:\\win\u2026"
+    }
+  ]
+}

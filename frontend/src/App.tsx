@@ -12,15 +12,12 @@ import MainLayout from './components/layout/MainLayout'
 const Login = lazy(() => import('./pages/Login'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Cases = lazy(() => import('./pages/Cases'))
-const CaseMetrics = lazy(() => import('./pages/CaseMetrics'))
-const Timesketch = lazy(() => import('./pages/Timesketch'))
 const Settings = lazy(() => import('./pages/Settings'))
 const AIDecisions = lazy(() => import('./pages/AIDecisions'))
 const Investigation = lazy(() => import('./pages/Investigation'))
-const Analytics = lazy(() => import('./pages/Analytics'))
-const Skills = lazy(() => import('./pages/Skills'))
-const Orchestrator = lazy(() => import('./pages/Orchestrator'))
-const BuilderTool = lazy(() => import('./pages/BuilderTool'))
+const Experiment = lazy(() => import('./pages/Experiment'))
+const Agents = lazy(() => import('./pages/Agents'))
+const Memory = lazy(() => import('./pages/Memory'))
 
 const PageFallback = () => (
   <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, minHeight: 200 }}>
@@ -55,15 +52,10 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route path="case-metrics" element={<CaseMetrics />} />
             <Route path="investigation" element={<Investigation />} />
-            <Route path="timesketch" element={<Timesketch />} />
-            <Route path="analytics" element={<Analytics />} />
-            <Route path="analytics/cost" element={<Navigate to="/settings?tab=general" replace />} />
-            <Route path="skills" element={<Skills />} />
-            <Route path="builder" element={<BuilderTool />} />
-            <Route path="workflow-builder" element={<Navigate to="/builder" replace />} />
-            <Route path="orchestrator" element={<Orchestrator />} />
+            <Route path="experiment" element={<Experiment />} />
+            <Route path="agents" element={<Agents />} />
+            <Route path="memory" element={<Memory />} />
             <Route
               path="ai-decisions"
               element={

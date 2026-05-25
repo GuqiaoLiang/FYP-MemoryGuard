@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0164",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.174",
+  "findings": [
+    {
+      "id": "f0164_0",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:49.961 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-4109-62e9-2700-000000000900} TargetProcessId: 1428 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0164_1",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:37:10.318 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-4126-62e9-6a00-000000000900} TargetProcessId: 4652 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0164_2",
+      "content": "EventID=7 Technique=T1562.001 Image loaded: RuleName: - UtcTime: 2022-08-04 15:36:31.784 ProcessGuid: {625b42a0-e77d-62eb-4507-000000000900} ProcessId: 9800 Image: C:\\Windows\\System32\\consent.exe ImageLoaded: C:\\Windows\\System32\\credprovslegacy.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Credential Providers Legacy Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: credprovslegacy.dll Hashes: SHA1=1E0903B274E78810B07FB029119084ADFFA5565C,MD5=96CC24FB9255B8D14B82418F39030AFD,SHA256=6EFBA70917603D5C790886EC6CA92E35092222C2F251600D557F7C1F70B94831,IMPHASH=54038\u2026"
+    }
+  ]
+}

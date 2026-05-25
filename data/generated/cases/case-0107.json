@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0107",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-07",
+  "findings": [
+    {
+      "id": "f0107_0",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0107_1",
+      "content": "Threat report summary: activity from FINANCE-PC-07 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0107_2",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\System32\\conhost.exe ImageLoaded=C:\\Windows\\System32\\bcryptprimitives.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0107_3",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\System32\\svchost.exe ImageLoaded=C:\\Windows\\System32\\wbemcomn.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0107_4",
+      "content": "EventID=5447 Technique=T1053.005 A Windows Filtering Platform filter has been changed. Subject: Security ID: S-1-5-19 Account Name: NT AUTHORITY\\LOCAL SERVICE Process Information: Process ID: 2104 Provider Information: ID: {4b153735-1049-4480-aab4-d1b9bdc03710} Name: Microsoft Corporation Change Information: Change Type: Delete Filter Information: ID: {18e4c159-b6b0-4e29-ba26-2c70b20c7d95} Name: Allow outbound TCP traffic from AJRouter Type: Not persistent Run-Time ID: 78782 Layer Information: ID: {c38d57d1-05a7-4c33-904f-7fbceee60e82} Name: ALE Connect v4 Layer Run-Time ID: 48 Callout Information: ID: {00000000-0000-0000-000\u2026"
+    }
+  ]
+}

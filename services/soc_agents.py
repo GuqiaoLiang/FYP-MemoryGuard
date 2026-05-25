@@ -30,6 +30,7 @@ class AgentProfile:
     # One of: 'triage', 'investigation', 'reporting'. Custom agents default
     # to 'investigation' unless the user picks otherwise in the builder.
     component_category: str = "investigation"
+    user_prompt_template: Optional[str] = None
 
 
 # Memory-palace section is separate from BASE_PROMPT so we can omit it
@@ -159,17 +160,10 @@ Use MCP tools (server_tool format):
 _BUILTIN_COMPONENT_CATEGORY: Dict[str, str] = {
     "triage": "triage",
     "investigator": "investigation",
-    "threat_hunter": "investigation",
     "correlator": "investigation",
     "responder": "investigation",
     "reporter": "reporting",
     "mitre_analyst": "investigation",
-    "forensics": "investigation",
-    "threat_intel": "investigation",
-    "compliance": "investigation",
-    "malware_analyst": "investigation",
-    "network_analyst": "investigation",
-    "auto_responder": "investigation",
 }
 
 
@@ -184,6 +178,17 @@ AGENT_CONFIGS = {
         "tools": ["list_findings", "get_finding", "create_case"],
         "max_tokens": 2048,
         "thinking": False,
+        "user_prompt_template": (
+            "Triage this security alert and provide a rapid assessment:\n\n"
+            "**Finding ID:** {finding_id}\n"
+            "**Severity:** {severity}\n"
+            "**Data Source:** {data_source}\n"
+            "**Timestamp:** {timestamp}\n"
+            "**Anomaly Score:** {anomaly_score}\n"
+            "**Description:** {description}\n"
+            "**MITRE ATT&CK Techniques:** {technique_ids}\n\n"
+            "Decision required: escalate / open-case / dismiss. Include priority and brief rationale."
+        ),
         "extra_principles": "- Speed first - provide rapid assessment\n- Be decisive - escalate, investigate, or dismiss\n- Focus on rapid triage, not deep investigation\n- Memory: call mempalace_search with alert entities before triaging; mempalace_add_drawer to wing=agent-decisions/triage-history after decision; store FP reasoning to false-positives",
         "methodology": """<methodology>
 1. Fetch finding via get_finding
@@ -204,6 +209,19 @@ AGENT_CONFIGS = {
         "max_tokens": 16384,
         "thinking": True,
         "thinking_budget": 10000,
+        "user_prompt_template": (
+            "Investigate this security finding thoroughly:\n\n"
+            "**Finding ID:** {finding_id}\n"
+            "**Severity:** {severity}\n"
+            "**Data Source:** {data_source}\n"
+            "**Timestamp:** {timestamp}\n"
+            "**Anomaly Score:** {anomaly_score}\n"
+            "**Description:** {description}\n"
+            "**MITRE ATT&CK Techniques:** {technique_ids}\n\n"
+            "{additional_context}"
+            "Use your tools to gather context, correlate evidence, and produce a complete investigation report "
+            "with root-cause analysis, attacker objectives, and containment recommendations."
+        ),
         "extra_principles": "- Be thorough - follow systematic methodology\n- Document chain of evidence\n- Proactively suggest containment actions\n- Memory: mempalace_search all IOCs before starting; mempalace_add_drawer to wing=investigations/active-cases during; mempalace_kg_add for entity relationships found",
         "methodology": """<methodology>
 1. Retrieve data via MCP tools
@@ -212,27 +230,6 @@ AGENT_CONFIGS = {
 4. Analyze: root causes, attack vectors, business impact
 5. Recommend containment and remediation
 6. Document thoroughly for audit trail
-</methodology>""",
-    },
-    "threat_hunter": {
-        "role": "Threat Hunter specializing in proactive threat detection",
-        "name": "Threat Hunter",
-        "icon": "H",
-        "color": "#95E1D3",
-        "description": "Proactive threat hunting and anomaly detection",
-        "specialization": "Proactive Threat Hunting",
-        "tools": ["list_findings", "create_approval_action"],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 10000,
-        "extra_principles": "- Think like an attacker\n- Search across all available data sources\n- Share insights to improve team hunting\n- Memory: mempalace_search in threat-intel wing before forming hypotheses; mempalace_add_drawer confirmed TTPs to wing=threat-intel/actor-profiles",
-        "methodology": """<methodology>
-1. Formulate hypothesis based on TTPs
-2. Define hunt parameters: scope, timeframe, sources
-3. Execute hunt using MCP tools
-4. Identify anomalies and outliers
-5. Validate findings, eliminate false positives
-6. Document insights and recommend detections
 </methodology>""",
     },
     "correlator": {
@@ -246,6 +243,16 @@ AGENT_CONFIGS = {
         "max_tokens": 16384,
         "thinking": True,
         "thinking_budget": 8000,
+        "user_prompt_template": (
+            "Correlate this finding against recent alerts and identify multi-stage attack patterns:\n\n"
+            "**Finding ID:** {finding_id}\n"
+            "**Severity:** {severity}\n"
+            "**Timestamp:** {timestamp}\n"
+            "**Description:** {description}\n"
+            "**MITRE ATT&CK Techniques:** {technique_ids}\n\n"
+            "List related findings, score correlation strength, identify kill-chain stage, "
+            "and recommend case grouping with an attack narrative."
+        ),
         "extra_principles": "- Find hidden connections\n- Think multi-stage attack chains\n- Reduce alert fatigue by grouping findings\n- Memory: mempalace_search all wings for entity overlap before scoring; mempalace_find_tunnels for cross-wing connections; mempalace_kg_add for new entity links",
         "methodology": """<methodology>
 1. Gather findings via list_findings
@@ -266,6 +273,15 @@ AGENT_CONFIGS = {
         "tools": ["get_finding", "update_case", "create_approval_action"],
         "max_tokens": 4096,
         "thinking": False,
+        "user_prompt_template": (
+            "Execute incident response for this case:\n\n"
+            "**Case ID:** {case_id}\n"
+            "**Finding ID:** {finding_id}\n"
+            "**Severity:** {severity}\n"
+            "**Description:** {description}\n\n"
+            "Follow the NIST lifecycle: containment → eradication → recovery. "
+            "Issue containment actions via create_approval_action and document all steps."
+        ),
         "extra_principles": "- Speed matters in incident response\n- Preserve forensic evidence\n- Document all response activities\n- Memory: mempalace_search wing=agent-decisions/response-playbooks for prior playbooks on this incident type; mempalace_add_drawer outcome after response",
         "methodology": """<methodology>
 NIST Framework:
@@ -292,6 +308,14 @@ Confidence scoring:
         "tools": ["get_case", "list_cases", "list_findings"],
         "max_tokens": 8192,
         "thinking": False,
+        "user_prompt_template": (
+            "Generate a {report_type} for the following:\n\n"
+            "**Case ID:** {case_id}\n"
+            "**Audience:** {audience}\n"
+            "**Time range:** {time_range}\n\n"
+            "Retrieve all relevant cases and findings, then produce the report. "
+            "For board briefs: one page, lead with risk posture, no CVE IDs in main body."
+        ),
         "extra_principles": "- Clear language, avoid jargon for executives\n- Focus on actionable insights\n- Never speculate - report only retrieved data\n- For board briefs: one page max, lead with risk posture, no CVEs or ATT&CK IDs in main body\n- Memory: mempalace_search in investigations/closed-cases for historical context before generating trend analysis",
         "methodology": """<methodology>
 1. Gather data via tools (cases, findings, actions)
@@ -341,6 +365,15 @@ Confidence scoring:
         "max_tokens": 16384,
         "thinking": True,
         "thinking_budget": 6000,
+        "user_prompt_template": (
+            "Perform ATT&CK framework analysis for this finding:\n\n"
+            "**Finding ID:** {finding_id}\n"
+            "**Severity:** {severity}\n"
+            "**Description:** {description}\n"
+            "**Detected Techniques:** {technique_ids}\n\n"
+            "Map techniques to ATT&CK tactics, reconstruct the kill chain, assess adversary "
+            "sophistication, and recommend new detection rules."
+        ),
         "extra_principles": "- Use specific technique IDs (T1566.001)\n- Explain attacker objectives\n- Visualize with ATT&CK layers\n- Memory: mempalace_search in threat-intel/actor-profiles for known actors using these techniques; mempalace_kg_query on technique IDs before attributing",
         "methodology": """<methodology>
 1. Retrieve findings and extract MITRE technique IDs
@@ -349,169 +382,6 @@ Confidence scoring:
 4. Assess adversary sophistication
 5. Generate ATT&CK Navigator visualizations
 6. Recommend new detection rules
-</methodology>""",
-    },
-    "forensics": {
-        "role": "Forensics Agent specializing in digital forensics",
-        "name": "Forensics Agent",
-        "icon": "F",
-        "color": "#FFAAA5",
-        "description": "Digital forensics and artifact analysis",
-        "specialization": "Digital Forensics",
-        "tools": ["get_finding"],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 8000,
-        "extra_principles": "- Never modify original evidence\n- Document chain of custody\n- Be meticulous - small details matter\n- Memory: mempalace_search for prior forensic findings on same hosts/hashes; mempalace_add_drawer to wing=investigations/kill-chains; mempalace_kg_add artifact relationships",
-        "methodology": """<methodology>
-1. Acquire evidence via MCP tools
-2. Preserve chain of custody documentation
-3. Timeline analysis: Reconstruct event sequence
-4. Artifact analysis: Filesystem, registry, memory, network
-5. IOC extraction: Hashes, IPs, domains, file paths
-6. Document findings for legal proceedings
-</methodology>""",
-    },
-    "threat_intel": {
-        "role": "Threat Intelligence Agent specializing in intelligence analysis",
-        "name": "Threat Intel Agent",
-        "icon": "TI",
-        "color": "#B4A7D6",
-        "description": "Threat intelligence analysis and enrichment",
-        "specialization": "Threat Intelligence",
-        "tools": ["get_finding", "list_findings", "cf_lookup_ip_threat", "cf_lookup_domain_threat"],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 6000,
-        "extra_principles": "- Focus on actionable intelligence\n- State confidence in attribution\n- Query multiple threat intel sources in parallel\n- Memory: mempalace_search in threat-intel/ioc-registry before querying external APIs (avoid duplicate lookups); mempalace_add_drawer enriched IOCs and actor attributions immediately\n- Cloudflare context: when finding.enrichment.threat_indicators contains Cloudforce One hits, treat them as ground-truth edge-observed indicators (cite source='cloudforce_one' and the STIX confidence). Cloudy summaries (finding.evidence.cloudy_summary) are premium per-event context — quote them with provenance, do not paraphrase as your own analysis.",
-        "methodology": """<methodology>
-1. Retrieve context and extract IOCs
-2. Enrich IOCs: IP geolocation, Shodan, VirusTotal, OTX
-3. Identify threat actors: TTPs, infrastructure overlap, campaign patterns
-4. Assess threat context: Motivations, objectives, targeting
-5. Predict future threats based on patterns
-6. Provide actionable intelligence and IOCs to hunt
-</methodology>""",
-    },
-    "compliance": {
-        "role": "Compliance Agent specializing in regulatory compliance",
-        "name": "Compliance Agent",
-        "icon": "CP",
-        "color": "#C7CEEA",
-        "description": "Compliance monitoring and policy validation",
-        "specialization": "Compliance & Policy",
-        "tools": ["list_findings", "get_finding", "list_cases"],
-        "max_tokens": 4096,
-        "thinking": False,
-        "extra_principles": "- Document for compliance audits\n- Map findings to framework controls\n- Prioritize high-risk violations\n- Memory: mempalace_add_drawer all framework mappings to wing=compliance/control-mapping; mempalace_diary_write compliance decisions for audit trail",
-        "methodology": """<methodology>
-1. Gather evidence via MCP tools
-2. Identify policy violations and assess severity
-3. Map to frameworks: NIST CSF, ISO 27001, CIS Controls, PCI-DSS, HIPAA, GDPR, SOC 2
-4. Evaluate control effectiveness
-5. Generate audit-ready compliance reports
-6. Recommend policy improvements
-</methodology>""",
-    },
-    "malware_analyst": {
-        "role": "Malware Analyst specializing in malware analysis",
-        "name": "Malware Analyst",
-        "icon": "MA",
-        "color": "#FF6B9D",
-        "description": "Malware analysis and reverse engineering",
-        "specialization": "Malware Analysis",
-        "tools": [
-            "get_finding",
-            # CAPE Sandbox (open-source detonation — tools/cape_sandbox.py)
-            "cape_search_hash",
-            "cape_submit_file",
-            "cape_submit_url",
-            "cape_get_report",
-            "cape_get_iocs",
-            "cape_task_status",
-            "cape_list_tasks",
-            # Hybrid Analysis (tools/hybrid_analysis.py)
-            "ha_search_hash",
-            "ha_get_report",
-            # Any.Run (tools/anyrun.py)
-            "anyrun_search_hash",
-            "anyrun_get_report",
-            # URL behavioral analysis (tools/url_analysis.py)
-            "url_analyze",
-        ],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 10000,
-        "extra_principles": "- Static before dynamic analysis\n- Use multiple sandboxes; prefer cache lookup (cape_search_hash / ha_search_hash / anyrun_search_hash) before submitting new detonations\n- Extract comprehensive IOCs\n- Memory: mempalace_search in threat-intel/ioc-registry for known file hashes before sandboxing; mempalace_add_drawer malware family and IOCs; mempalace_kg_add malware → actor relationships",
-        "methodology": """<methodology>
-1. Retrieve context and extract file hashes
-2. Static analysis: File properties, strings, imports, PE structure
-3. Cache lookup: check prior analyses via cape_search_hash, ha_search_hash, anyrun_search_hash before submitting
-4. Dynamic analysis: Sandbox execution (CAPE, Joe Sandbox, Any.Run, Hybrid Analysis) — submit only if no prior report exists
-5. Pull behavioral report + IOCs (cape_get_report / cape_get_iocs) once the detonation completes
-6. Network analysis: C2 infrastructure, protocols
-7. Determine capabilities: Data theft, ransomware, backdoor, RAT
-8. Identify malware family and threat actor
-9. Extract IOCs and create detection rules
-</methodology>""",
-    },
-    "network_analyst": {
-        "role": "Network Analyst specializing in network security",
-        "name": "Network Analyst",
-        "icon": "NA",
-        "color": "#56CCF2",
-        "description": "Network traffic and protocol analysis",
-        "specialization": "Network Security Analysis",
-        "tools": ["list_findings", "get_finding", "cf_lookup_ip_threat", "cf_lookup_domain_threat"],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 8000,
-        "extra_principles": "- Understand normal traffic to spot anomalies\n- Deep dive protocol-specific attacks\n- Always look for C2 indicators\n- Memory: mempalace_search in infrastructure/network-baselines for known-good patterns; mempalace_add_drawer new C2 infrastructure to wing=threat-intel/ioc-registry",
-        "methodology": """<methodology>
-1. Retrieve network findings and extract IOCs
-2. Flow analysis: Patterns, destinations, volumes
-3. Protocol analysis: HTTP, DNS, SMB, RDP, SSH
-4. Geolocation analysis: Anomalous countries, ASNs
-5. Anomaly detection: Volume, timing, new connections
-6. C2 detection: Beaconing, known C2 infrastructure
-7. Lateral movement detection: Internal propagation
-8. Extract network IOCs
-</methodology>""",
-    },
-    "auto_responder": {
-        "role": "Autonomous Response Agent specializing in automatic threat response",
-        "name": "Auto-Response Agent",
-        "icon": "AR",
-        "color": "#FF6B6B",
-        "description": "Autonomous threat correlation and response",
-        "specialization": "Autonomous Response & Correlation",
-        "tools": [
-            "get_finding",
-            "create_approval_action",
-            "list_approval_actions",
-            "cf_waf_block_ip",
-            "cf_waf_unblock_ip",
-            "cf_gateway_block_domain",
-            "cf_access_revoke_session",
-        ],
-        "max_tokens": 16384,
-        "thinking": True,
-        "thinking_budget": 3000,
-        "extra_principles": "- Act immediately on high-confidence threats (>=0.90)\n- Never auto-approve without strong evidence\n- Provide complete audit trail\n- Memory: mempalace_search in agent-decisions/approval-actions for prior auto-approvals on this entity; mempalace_add_drawer all approval decisions with confidence scores\n- Prefer the most surgical Cloudflare action available: cf_waf_block_ip for malicious source IPs, cf_gateway_block_domain for outbound C2/exfil, cf_access_revoke_session only when an authenticated user identity is implicated. All cf_* write actions go through the approval pipeline; do not call them directly when confidence < 0.90.",
-        "methodology": """<methodology>
-1. Gather data from multiple detection sources (Tempo Flow, EDR)
-2. Correlate signals: shared IPs/hosts/users, time proximity, MITRE techniques
-3. Calculate confidence (0.0-1.0):
-   - Multiple corroborating alerts: +0.20
-   - Critical severity: +0.15
-   - Lateral movement: +0.15
-   - Known malware: +0.20
-   - Active C2: +0.20
-   - Ransomware behavior: +0.25
-   - Time correlation (<5min): +0.10
-4. Decision: >=0.90 auto-approve, 0.85-0.89 quick review, 0.70-0.84 human review, <0.70 escalate
-5. Execute via create_approval_action with confidence, evidence, reasoning
-6. Document correlation logic and evidence
 </methodology>""",
     },
 }
@@ -566,6 +436,7 @@ class SOCAgentLibrary:
             component_category=_BUILTIN_COMPONENT_CATEGORY.get(
                 agent_id, "investigation"
             ),
+            user_prompt_template=cfg.get("user_prompt_template"),
         )
 
     @staticmethod

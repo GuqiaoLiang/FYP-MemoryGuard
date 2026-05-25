@@ -262,6 +262,29 @@ async def fetch_openai_models(
 
 
 # ---------------------------------------------------------------------------
+# DeepSeek (OpenAI-compatible)
+# ---------------------------------------------------------------------------
+
+# DeepSeek exposes an OpenAI-format API, so model discovery is just an
+# OpenAI /models fetch pointed at DeepSeek's host. Per DeepSeek's docs the
+# OpenAI base URL is the bare host (the "/v1" suffix is also accepted but
+# is NOT API versioning); discovery appends "/models" → ".../models".
+# Overridable per-provider-row so proxied deployments work.
+DEEPSEEK_DEFAULT_BASE_URL = "https://api.deepseek.com"
+
+
+async def fetch_deepseek_models(
+    api_key: str,
+    base_url: Optional[str] = None,
+) -> List[ModelMeta]:
+    """Fetch DeepSeek's live model catalog via the OpenAI-compatible path."""
+    return await fetch_openai_models(
+        api_key,
+        base_url=base_url or DEEPSEEK_DEFAULT_BASE_URL,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Ollama
 # ---------------------------------------------------------------------------
 

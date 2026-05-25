@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0132",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-132",
+  "findings": [
+    {
+      "id": "f0132_0",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:00.015 SourceProcessGUID: {37c5a1b2-c0c9-5f84-1200-000000000400} SourceProcessId: 448 SourceThreadId: 416 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {37c5a1b2-c0d0-5f84-4700-000000000400} TargetProcessId: 3344 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+6aec5|c:\\windows\\system32\\lsm.dll+f6ba|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+37b1c|C:\\windows\\Sys\u2026"
+    },
+    {
+      "id": "f0132_1",
+      "content": "EventID=5156 Technique=T1021.006 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3544 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-12_203739\\waappagent.exe Network Information: Direction: Outbound Source Address: 172.18.39.6 Source Port: 62312 Destination Address: 168.63.129.16 Destination Port: 80 Protocol: 6 Filter Information: Filter Run-Time ID: 68867 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0132_2",
+      "content": "EventID=600 Technique=T1021.006 Provider \"FileSystem\" is Started.  Details:  ProviderName=FileSystem NewProviderState=Started SequenceNumber=7 HostName=Default Host HostVersion=5.1.18362.752 HostId=6a9cd99a-65a9-4d55-bad0-83675bbe8a36 HostApplication=C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe EngineVersion= RunspaceId= PipelineId= CommandName= CommandType= ScriptName= CommandPath= CommandLine="
+    }
+  ]
+}

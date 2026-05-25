@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0060",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-060",
+  "findings": [
+    {
+      "id": "f0060_0",
+      "content": "EventID=4690 Technique=T1021.006 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x163D26 Source Handle Information: Source Handle ID: 0x6a4 Source Process ID: 0xd1c New Handle Information: Target Handle ID: 0x1778 Target Process ID: 0x4"
+    },
+    {
+      "id": "f0060_1",
+      "content": "Routine check: WORKSTATION-060 shows expected baseline activity. No further action needed."
+    },
+    {
+      "id": "f0060_2",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.222 ProcessGuid: {71b87c12-d7e5-5f84-0d01-000000000500} ProcessId: 3356 Image: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe ImageLoaded: C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\System.Data\\241a8be63c3ccabd2cb99b416acb082a\\System.Data.ni.dll FileVersion: 4.8.4200.0 built by: NET48REL1LAST_C Description: .NET Framework Product: Microsoft\u00ae .NET Framework Company: Microsoft Corporation OriginalFileName: system.data.dll Hashes: SHA1=29FD5E6E6A9E91103417BBF59F4F8A1576B8E4D5,MD5=3E4A5D9EB638688D00A77CE78BAD59EA,SHA256=437A112261EE705DEE5434F385\u2026"
+    },
+    {
+      "id": "f0060_3",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.721 ProcessGuid: {37c5a1b2-2c74-5f85-3203-000000000400} ProcessId: 2440 Image: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded: C:\\Windows\\System32\\bcrypt.dll FileVersion: 10.0.18362.267 (WinBuild.160101.0800) Description: Windows Cryptographic Primitives Library Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: bcrypt.dll Hashes: SHA1=421C35E0949143DE72C8F98776565D24815AD47E,MD5=F46778029BE7D755EBDCDF048EA62A4B,SHA256=907A4D1D405283AD24BBA1F9A763C5118A33574F3E0EC7FC543F65B24CC0A748,IMPHASH=E5\u2026"
+    },
+    {
+      "id": "f0060_4",
+      "content": "EventID=4656 Technique=T1021.006 A handle to an object was requested. Subject: Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment Handle ID: 0x2c8 Resource Attributes: - Process Information: Process ID: 0x988 Process Name: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe Access Request Information: Transaction ID: {00000000-0000-0000-0000-000000000000} Accesses: READ_CONTROL Query key value Enumerate sub-keys Notify about chang\u2026"
+    }
+  ]
+}

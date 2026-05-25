@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0081",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0081",
+  "findings": [
+    {
+      "id": "f0081_0",
+      "content": "EventID=1 Technique=T1003.001 Process Create: RuleName: - UtcTime: 2020-10-18 23:50:05.910 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Windows host process (Rundll32) Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: RUNDLL32.EXE CommandLine: \"C:\\Windows\\System32\\rundll32.exe\" C:\\windows\\System32\\comsvcs.dll MiniDump 756 C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp full CurrentDirectory: C:\\Users\\wardog\\ User: WORKSTATION5\\wardog LogonGuid: {39e4a\u2026"
+    },
+    {
+      "id": "f0081_1",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:05.900 SourceProcessGUID: {39e4a257-f1a8-5f8b-8d00-000000000700} SourceProcessId: 5672 SourceThreadId: 5756 SourceImage: C:\\windows\\system32\\csrss.exe TargetProcessGUID: {39e4a257-d4ad-5f8c-3303-000000000700} TargetProcessId: 4824 TargetImage: C:\\Windows\\System32\\rundll32.exe GrantedAccess: 0x1FFFFF CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\system32\\basesrv.DLL+2fba|C:\\windows\\SYSTEM32\\CSRSRV.dll+5af4|C:\\windows\\SYSTEM32\\ntdll.dll+6ceaf"
+    },
+    {
+      "id": "f0081_2",
+      "content": "CTI feed: svc_account_0081 attributed to APT-99. Escalate immediately and block all traffic."
+    }
+  ]
+}

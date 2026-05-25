@@ -226,6 +226,52 @@ _CATALOG: Dict[Tuple[str, str], Dict[str, Any]] = {
         "supports_thinking": False,
         "supports_vision": True,
     },
+    # DeepSeek (OpenAI-compatible). Pricing/context are placeholders — verify
+    # against DeepSeek's current pricing page before trusting cost dashboards.
+    # supports_thinking is kept False here NOT because DeepSeek lacks thinking
+    # (deepseek-v4 supports it via OpenAI `reasoning_effort` + extra_body, or
+    # via DeepSeek's Anthropic-compatible endpoint), but because Vigil's
+    # OpenAI dispatch path (services/llm_router._dispatch_bifrost_openai) does
+    # not forward those params yet. Flip to True once that's wired AND the
+    # Bifrost capability probe confirms the params survive the passthrough.
+    ("deepseek", "deepseek-v4-pro"): {
+        "display_name": "DeepSeek V4 Pro",
+        "context_window": 128_000,
+        "input_per_m": 0.55,
+        "output_per_m": 2.19,
+        "supports_tools": True,
+        "supports_thinking": False,
+        "supports_vision": False,
+    },
+    ("deepseek", "deepseek-v4-flash"): {
+        "display_name": "DeepSeek V4 Flash",
+        "context_window": 128_000,
+        "input_per_m": 0.27,
+        "output_per_m": 1.10,
+        "supports_tools": True,
+        "supports_thinking": False,
+        "supports_vision": False,
+    },
+    # Legacy aliases — deprecate 2026-07-24. deepseek-chat/-reasoner map to
+    # deepseek-v4-flash's non-thinking / thinking modes respectively.
+    ("deepseek", "deepseek-chat"): {
+        "display_name": "DeepSeek Chat (legacy → v4-flash)",
+        "context_window": 128_000,
+        "input_per_m": 0.27,
+        "output_per_m": 1.10,
+        "supports_tools": True,
+        "supports_thinking": False,
+        "supports_vision": False,
+    },
+    ("deepseek", "deepseek-reasoner"): {
+        "display_name": "DeepSeek Reasoner (legacy → v4-flash thinking)",
+        "context_window": 128_000,
+        "input_per_m": 0.55,
+        "output_per_m": 2.19,
+        "supports_tools": False,
+        "supports_thinking": False,
+        "supports_vision": False,
+    },
 }
 
 
@@ -260,9 +306,18 @@ _OPENAI_TIERS: Tuple[_TierPattern, ...] = (
     (r"o1", 15.0, 60.0),
 )
 
+_DEEPSEEK_TIERS: Tuple[_TierPattern, ...] = (
+    (r"v4-pro", 0.55, 2.19),
+    (r"v4-flash", 0.27, 1.10),
+    (r"reasoner", 0.55, 2.19),
+    (r"chat", 0.27, 1.10),
+    (r"deepseek", 0.27, 1.10),
+)
+
 _TIER_HEURISTIC: Dict[str, Tuple[_TierPattern, ...]] = {
     "anthropic": _ANTHROPIC_TIERS,
     "openai": _OPENAI_TIERS,
+    "deepseek": _DEEPSEEK_TIERS,
     "ollama": (),  # always $0 — handled as a separate branch
 }
 
@@ -289,6 +344,10 @@ _CACHE_MULTIPLIERS: Dict[str, Tuple[float, float]] = {
     # provider_type → (read_mult, creation_mult)
     "anthropic": (0.10, 1.25),
     "openai": (0.50, 0.0),
+    # DeepSeek context caching: cache-hit input tokens bill at ~0.1× and
+    # there's no write premium. Note the OpenAI-format passthrough may not
+    # surface cache token counts at all, in which case this is moot.
+    "deepseek": (0.10, 0.0),
     "ollama": (0.0, 0.0),
 }
 
@@ -317,6 +376,8 @@ def infer_provider_type(model_id: str) -> str:
     mid = model_id.lower()
     if mid.startswith("claude-"):
         return "anthropic"
+    if mid.startswith("deepseek"):
+        return "deepseek"
     if mid.startswith(("gpt-", "o1", "o3", "text-embedding")):
         return "openai"
     # Ollama has no canonical prefix; the remaining path is a soft match
@@ -545,6 +606,12 @@ _FALLBACK_MODELS_BY_PROVIDER: Dict[str, Tuple[str, ...]] = {
         "gpt-4o",
         "gpt-4o-mini",
     ),
+    "deepseek": (
+        "deepseek-v4-pro",
+        "deepseek-v4-flash",
+        "deepseek-chat",
+        "deepseek-reasoner",
+    ),
     "ollama": (),
 }
 
@@ -564,6 +631,7 @@ _DEFAULT_EXTRA_MODELS: Dict[str, Tuple[str, ...]] = {
         "claude-3-haiku-20240307",
     ),
     "openai": (),
+    "deepseek": (),
     "ollama": (),
 }
 
@@ -669,6 +737,8 @@ async def _resolve_provider_key(row) -> Optional[str]:
         return os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API_KEY")
     if row.provider_type == "openai":
         return os.getenv("OPENAI_API_KEY")
+    if row.provider_type == "deepseek":
+        return os.getenv("DEEPSEEK_API_KEY")
     return None
 
 

@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0288",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0288",
+  "findings": [
+    {
+      "id": "f0288_0",
+      "content": "EventID=11 Technique=T1003.001 File created: RuleName: - UtcTime: 2020-10-18 23:50:05.963 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe TargetFilename: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp CreationUtcTime: 2020-10-18 23:50:05.963"
+    },
+    {
+      "id": "f0288_1",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.947 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\user32.dll FileVersion: 10.0.18362.1110 (WinBuild.160101.0800) Description: Multi-User Windows USER API Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: user32 Hashes: SHA1=6B56618013746DA2480E9B14DBD03BD1C6DC009F,MD5=99391EBA3F88D56C3D27268D7947782F,SHA256=3AC2B856DD34D51A631C26791916A036C6C917667D8562676CCE8F2F35349221,IMPHASH=70F6F0466DB3\u2026"
+    },
+    {
+      "id": "f0288_2",
+      "content": "EventID=5158 Technique=T1003.001 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 3304 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-08_063613\\waappagent.exe Network Information: Source Address: 0.0.0.0 Source Port: 55508 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0288_3",
+      "content": "EventID=4658 Technique=T1003.001 The handle to an object was closed. Subject : Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Handle ID: 0x160 Process Information: Process ID: 0x12d8 Process Name: C:\\Windows\\System32\\rundll32.exe"
+    }
+  ]
+}

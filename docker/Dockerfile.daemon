@@ -13,11 +13,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements + editable-install sources first for better caching.
-# requirements.txt references `-e ./deeptempo-core` and `-e ./mcp-servers`,
-# so those directories must exist at pip-install time.
+# requirements.txt references `-e ./deeptempo-core`, `-e ./mcp-servers`, and
+# `-e ./mempalace` (#129), so those directories must exist at pip-install time.
 COPY requirements.txt .
 COPY deeptempo-core/ ./deeptempo-core/
 COPY mcp-servers/ ./mcp-servers/
+COPY mempalace/ ./mempalace/
 
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements.txt

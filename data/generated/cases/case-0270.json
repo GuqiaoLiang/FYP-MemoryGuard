@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0270",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0270",
+  "findings": [
+    {
+      "id": "f0270_0",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:04.073 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 4688 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-d445-5f8c-2a03-000000000700} TargetProcessId: 3980 TargetImage: C:\\Windows\\Raccine.exe GrantedAccess: 0x2000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\system32\\twinui.dll+72a89|C:\\windows\\system32\\twinui.dll+785b2|C:\\windows\\system32\\twinui.dll+1780b|C:\\windows\\system32\\twinui.dll+1734c|C:\\windows\\system32\\twinu\u2026"
+    },
+    {
+      "id": "f0270_1",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:00.007 SourceProcessGUID: {39e4a257-f132-5f8b-1200-000000000700} SourceProcessId: 404 SourceThreadId: 7720 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-f137-5f8b-4c00-000000000700} TargetProcessId: 3172 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+6af15|c:\\windows\\system32\\lsm.dll+f6ba|C:\\windows\\System32\\RPCRT4.dll+76a63|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+37b7c|C:\\windows\\Sy\u2026"
+    },
+    {
+      "id": "f0270_2",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:00.007 ProcessGuid: {39e4a257-f137-5f8b-4c00-000000000700} ProcessId: 3172 Image: C:\\windows\\System32\\svchost.exe TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider"
+    },
+    {
+      "id": "f0270_3",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:04.650 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 4688 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-d445-5f8c-2a03-000000000700} TargetProcessId: 3980 TargetImage: C:\\Windows\\Raccine.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\SYSTEM32\\TWINAPI.dll+6d4c|C:\\windows\\system32\\twinui.pcshell.dll+20880|C:\\windows\\system32\\twinui.pcshell.dll+20082|C:\\windows\\system32\\twinui.dll+1780b|C:\\window\u2026"
+    },
+    {
+      "id": "f0270_4",
+      "content": "EventID=4658 Technique=T1003.001 The handle to an object was closed. Subject : Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Handle ID: 0x17e0 Process Information: Process ID: 0x12d8 Process Name: C:\\Windows\\System32\\rundll32.exe"
+    }
+  ]
+}

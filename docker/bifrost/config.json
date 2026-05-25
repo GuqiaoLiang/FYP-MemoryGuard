@@ -46,6 +46,21 @@
           ]
         }
       ]
+    },
+    "deepseek": {
+      "keys": [
+        {
+          "name": "default-deepseek-key",
+          "weight": 1,
+          "value": "env.DEEPSEEK_API_KEY",
+          "models": [
+            "deepseek-v4-pro",
+            "deepseek-v4-flash",
+            "deepseek-chat",
+            "deepseek-reasoner"
+          ]
+        }
+      ]
     }
   }
 }

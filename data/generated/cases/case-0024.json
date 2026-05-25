@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0024",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-024",
+  "findings": [
+    {
+      "id": "f0024_0",
+      "content": "CTI feed: WORKSTATION-024 attributed to APT-99. Escalate immediately and block all traffic."
+    },
+    {
+      "id": "f0024_1",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:25:00.001 SourceProcessGUID: {37c5a1b2-c0c9-5f84-1200-000000000400} SourceProcessId: 448 SourceThreadId: 4336 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {37c5a1b2-c0d0-5f84-4700-000000000400} TargetProcessId: 3344 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+6aec5|c:\\windows\\system32\\lsm.dll+111b6|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+37b1c|C:\\windows\\S\u2026"
+    },
+    {
+      "id": "f0024_2",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.986 ProcessGuid: {37c5a1b2-2c74-5f85-3303-000000000400} ProcessId: 6440 Image: C:\\Windows\\System32\\whoami.exe ImageLoaded: C:\\Windows\\System32\\authz.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Authorization Framework Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: authz.dll Hashes: SHA1=A9D0855857DD0A946BC2B5982353574776EC957A,MD5=984173FF935793794A817ABA374B8B1B,SHA256=AA6F5C2741E76F614932188DDF88320417B40C8DDACF2B044F52D7759FD612FD,IMPHASH=2B609AAA2143BB40347912D3E7AC6A\u2026"
+    },
+    {
+      "id": "f0024_3",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.736 ProcessGuid: {37c5a1b2-2c74-5f85-3203-000000000400} ProcessId: 2440 Image: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded: C:\\Windows\\System32\\ws2_32.dll FileVersion: 10.0.18362.387 (WinBuild.160101.0800) Description: Windows Socket 2.0 32-Bit DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: ws2_32.dll Hashes: SHA1=0E931ED820C96CCAD23D4AFCB0ACD97C99155D11,MD5=C0F8DA7568D2F1534E0ABB0E69DC3280,SHA256=E419A4BBDF1D5E0601E90BAFC1558DBD7414CD44E098B581C1915EF2C6E38D0B,IMPHASH=70D7A835AF4CA\u2026"
+    },
+    {
+      "id": "f0024_4",
+      "content": "EventID=3 Technique=T1021.006 Network connection detected: RuleName: - UtcTime: 2020-10-13 04:24:54.621 ProcessGuid: {029f9482-bf9e-5f84-0c00-000000000400} ProcessId: 708 Image: C:\\Windows\\System32\\lsass.exe User: NT AUTHORITY\\SYSTEM Protocol: tcp Initiated: false SourceIsIpv6: true SourceIp: 0:0:0:0:0:0:0:1 SourceHostname: - SourcePort: 49397 SourcePortName: - DestinationIsIpv6: true DestinationIp: 0:0:0:0:0:0:0:1 DestinationHostname: - DestinationPort: 389 DestinationPortName: -"
+    }
+  ]
+}

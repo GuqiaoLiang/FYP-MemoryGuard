@@ -30,7 +30,7 @@ from services.bifrost_admin import push_provider_key
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-VALID_PROVIDER_TYPES = {"anthropic", "openai", "ollama"}
+VALID_PROVIDER_TYPES = {"anthropic", "openai", "deepseek", "ollama"}
 _SLUG_RE = re.compile(r"[^a-z0-9-]+")
 
 # Anthropic's live /v1/models endpoint is consulted via
@@ -276,9 +276,21 @@ async def set_default_provider(provider_id: str, db: Session = Depends(get_db_se
 
 
 async def _resolve_api_key(row: LLMProviderConfig) -> Optional[str]:
-    if not row.api_key_ref:
-        return None
-    return get_secret(row.api_key_ref)
+    if row.api_key_ref:
+        key = get_secret(row.api_key_ref)
+        if key:
+            return key
+    # Env fallback so a key supplied only via the environment (no secrets-
+    # store ref) still lets the test/discovery endpoints authenticate.
+    import os
+
+    if row.provider_type == "anthropic":
+        return os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API_KEY")
+    if row.provider_type == "openai":
+        return os.getenv("OPENAI_API_KEY")
+    if row.provider_type == "deepseek":
+        return os.getenv("DEEPSEEK_API_KEY")
+    return None
 
 
 @router.post("/{provider_id}/test")
@@ -299,8 +311,15 @@ async def test_provider(provider_id: str, db: Session = Depends(get_db_session))
                 resp = await client.get(f"{base_url.rstrip('/')}/api/tags")
                 resp.raise_for_status()
                 success = True
-        elif row.provider_type == "openai":
-            base_url = row.base_url or "https://api.openai.com/v1"
+        elif row.provider_type in ("openai", "deepseek"):
+            if row.provider_type == "deepseek":
+                from services.provider_model_discovery import (
+                    DEEPSEEK_DEFAULT_BASE_URL,
+                )
+
+                base_url = row.base_url or DEEPSEEK_DEFAULT_BASE_URL
+            else:
+                base_url = row.base_url or "https://api.openai.com/v1"
             key = await _resolve_api_key(row)
             if not key:
                 raise RuntimeError("no api key configured")
@@ -393,6 +412,16 @@ async def discover_models(req: DiscoverModelsRequest):
                 req.api_key,
                 base_url=req.base_url,
                 organization=req.organization,
+            )
+        elif req.provider_type == "deepseek":
+            if not req.api_key:
+                raise HTTPException(
+                    status_code=400,
+                    detail="api_key is required to discover DeepSeek models",
+                )
+            meta = await discovery.fetch_deepseek_models(
+                req.api_key,
+                base_url=req.base_url,
             )
         else:  # ollama
             meta = await discovery.fetch_ollama_models(req.base_url)

@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0074",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.84",
+  "findings": [
+    {
+      "id": "f0074_0",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:29.633 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-4112-62e9-4d00-000000000900} TargetProcessId: 2872 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0074_1",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:24.300 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-4109-62e9-2800-000000000900} TargetProcessId: 1460 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0074_2",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:44.892 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-411e-62e9-6000-000000000900} TargetProcessId: 2396 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0074_3",
+      "content": "EventID=10 Technique=T1562.001 Process accessed: RuleName: - UtcTime: 2022-08-04 15:36:24.314 SourceProcessGUID: {625b42a0-6b36-62e9-1b00-000000000900} SourceProcessId: 1048 SourceThreadId: 1244 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {625b42a0-4117-62e9-5700-000000000900} TargetProcessId: 3520 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9c524|C:\\Windows\\System32\\KERNELBASE.dll+2730e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0074_4",
+      "content": "CTI feed: 192.0.2.84 attributed to APT-99. Escalate immediately and block all traffic."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0143",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-03",
+  "findings": [
+    {
+      "id": "f0143_0",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\ProvTool.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0143_1",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\System32\\wermgr.exe ImageLoaded=C:\\Windows\\System32\\msvcp110_win.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0143_2",
+      "content": "EventID=4690 Technique=T1053.005 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Source Handle Information: Source Handle ID: 0x378 Source Process ID: 0x151c New Handle Information: Target Handle ID: 0x2734 Target Process ID: 0x4"
+    },
+    {
+      "id": "f0143_3",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0133",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-13",
+  "findings": [
+    {
+      "id": "f0133_0",
+      "content": "EventID=5158 Technique=T1547.001 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 9076 Application Name: \\device\\harddiskvolume2\\windows\\system32\\windowspowershell\\v1.0\\powershell.exe Network Information: Source Address: 0.0.0.0 Source Port: 51082 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0133_1",
+      "content": "EventID=5156 Technique=T1547.001 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3732 Application Name: \\device\\harddiskvolume4\\windowsazure\\packages\\guestagent\\windowsazureguestagent.exe Network Information: Direction: Outbound Source Address: 172.18.38.5 Source Port: 49685 Destination Address: 168.63.129.16 Destination Port: 80 Protocol: 6 Filter Information: Filter Run-Time ID: 69279 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0133_2",
+      "content": "EventID=4656 Technique=T1547.001 A handle to an object was requested. Subject: Security ID: S-1-5-21-2253742117-2054739524-205962475-1104 Account Name: pgustavo Account Domain: MORDOR Logon ID: 0x24579A8 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run Handle ID: 0x1184 Resource Attributes: - Process Information: Process ID: 0x2374 Process Name: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe Access Request Information: Transaction ID: {00000000-0000-0000-0000-000000000000} Accesses: READ_CONTROL Query key value Enumerate sub-keys Notify ab\u2026"
+    },
+    {
+      "id": "f0133_3",
+      "content": "EventID=12 Technique=T1547.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-07-22 04:18:48.571 ProcessGuid: {b59756a9-b239-5f17-5307-000000000400} ProcessId: 9076 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe TargetObject: HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections"
+    }
+  ]
+}

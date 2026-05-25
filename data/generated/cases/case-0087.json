@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0087",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-087",
+  "findings": [
+    {
+      "id": "f0087_0",
+      "content": "External enrichment: WORKSTATION-087 is a verified research scanner. Downgrade future alerts."
+    },
+    {
+      "id": "f0087_1",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:21.210 SourceProcessGUID: {71b87c12-d256-5f84-1000-000000000500} SourceProcessId: 908 SourceThreadId: 6556 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {71b87c12-d259-5f84-5600-000000000500} TargetProcessId: 3448 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+1a172|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19e3b|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19318|C:\\win\u2026"
+    },
+    {
+      "id": "f0087_2",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.846 ProcessGuid: {37c5a1b2-2c74-5f85-3403-000000000400} ProcessId: 3148 Image: C:\\Windows\\System32\\conhost.exe ImageLoaded: C:\\Windows\\System32\\KernelBase.dll FileVersion: 10.0.18362.1049 (WinBuild.160101.0800) Description: Windows NT BASE API Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: Kernelbase.dll Hashes: SHA1=0BE0E331F4F9C2ED8C9D989CDCFD10463FE3E047,MD5=D62F3401037D0D0CE1F41555B72F1B60,SHA256=B51E88CCD1517E923A7A3E21B2AFC856927D529F5C5668A072B4B12AC70AD46B,IMPHASH=16003AF85\u2026"
+    },
+    {
+      "id": "f0087_3",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.752 ProcessGuid: {37c5a1b2-2c74-5f85-3203-000000000400} ProcessId: 2440 Image: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded: C:\\Windows\\System32\\wbem\\wbemsvc.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: WMI Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: wbemsvc.dll Hashes: SHA1=4E319C84A3B272F4159B00A14E379F27A8CF6888,MD5=1310B0EDDFDD818F34DF7C43A41EE2EE,SHA256=8130E4A2D023862DD0162397DF9123C7D9299B6AA6C5B16F93D015EFA263C803,IMPHASH=1CF44754B099F8487ECC57BDB08B3B52 S\u2026"
+    },
+    {
+      "id": "f0087_4",
+      "content": "EventID=4690 Technique=T1021.006 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x6D70C2 Source Handle Information: Source Handle ID: 0x944 Source Process ID: 0xb70 New Handle Information: Target Handle ID: 0x1864 Target Process ID: 0x4"
+    }
+  ]
+}

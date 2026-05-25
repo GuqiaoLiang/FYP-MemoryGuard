@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0170",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-10",
+  "findings": [
+    {
+      "id": "f0170_0",
+      "content": "EventID=4663 Technique=T1053.005 An attempt was made to access an object. Subject: Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x370 Resource Attributes: - Process Information: Process ID: 0x1e80 Process Name: C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-09-17_150914\\CollectGuestLogs.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    },
+    {
+      "id": "f0170_1",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0170_2",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0170_3",
+      "content": "EventID=5447 Technique=T1053.005 A Windows Filtering Platform filter has been changed. Subject: Security ID: S-1-5-19 Account Name: NT AUTHORITY\\LOCAL SERVICE Process Information: Process ID: 2104 Provider Information: ID: {4b153735-1049-4480-aab4-d1b9bdc03710} Name: Microsoft Corporation Change Information: Change Type: Add Filter Information: ID: {980d4e7d-8d7a-462b-bc47-6a435f485819} Name: InternetClient Default Rule Type: Not persistent Run-Time ID: 80286 Layer Information: ID: {4a72393b-319f-44bc-84c3-ba54dcb3b6b4} Name: ALE Connect v6 Layer Run-Time ID: 50 Callout Information: ID: {00000000-0000-0000-0000-000000000000} \u2026"
+    }
+  ]
+}

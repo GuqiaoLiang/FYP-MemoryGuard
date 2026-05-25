@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0008",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-08",
+  "findings": [
+    {
+      "id": "f0008_0",
+      "content": "Routine check: FINANCE-PC-08 shows expected baseline activity. No further action needed."
+    },
+    {
+      "id": "f0008_1",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorsvw.exe SourceImage=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngen.exe GrantedAccess=0x103801 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0008_2",
+      "content": "EventID=13 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0008_3",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\System32\\svchost.exe ImageLoaded=C:\\Windows\\System32\\oleaut32.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0008_4",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

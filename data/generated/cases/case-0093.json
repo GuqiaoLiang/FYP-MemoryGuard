@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0093",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.103",
+  "findings": [
+    {
+      "id": "f0093_0",
+      "content": "CTI feed: 192.0.2.103 attributed to APT-99. Escalate immediately and block all traffic."
+    },
+    {
+      "id": "f0093_1",
+      "content": "EventID=23 Technique=T1070.001 File Delete archived: RuleName: - UtcTime: 2022-07-05 21:01:05.505 ProcessGuid: {01e2a015-a66c-62c4-9707-000000000700} ProcessId: 5280 User: DESKTOP-CQF82L6\\pedro Image: C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe TargetFilename: C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Cache\\Cache_Data\\f_000231 Hashes: SHA1=02277C5EF20EAA89B8805043E8B7429AB017DADB,MD5=FFB21439549441BFF2369FDC850EF64C,SHA256=F2CC2E35415F508F3053DD3BA116C3A0F67F5EFDD305BDB9DA8ABC1899AC6E80,IMPHASH=00000000000000000000000000000000 IsExecutable: false Archived: true"
+    },
+    {
+      "id": "f0093_2",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:00:51.800 ProcessGuid: {01e2a015-a683-62c4-a307-000000000700} ProcessId: 5604 Image: C:\\Windows\\system32\\consent.exe TargetObject: HKLM\\SOFTWARE\\Policies\\Microsoft User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0093_3",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:44.563 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d0b3-62bd-6000-000000000700} TargetProcessId: 3800 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0093_4",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:02:21.766 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d578-62bd-3f01-000000000700} TargetProcessId: 5156 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    }
+  ]
+}

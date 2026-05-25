@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0134",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-14",
+  "findings": [
+    {
+      "id": "f0134_0",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x28c Process Information: Process ID: 0x60c Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0134_1",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x2344 Process Information: Process ID: 0x838 Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0134_2",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

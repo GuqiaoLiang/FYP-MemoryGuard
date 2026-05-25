@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0167",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-167",
+  "findings": [
+    {
+      "id": "f0167_0",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0167_1",
+      "content": "EventID=5156 Technique=T1021.002 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3192 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-09-17_150914\\guestagent\\windowsazureguestagent.exe Network Information: Direction: Outbound Source Address: 172.18.39.5 Source Port: 56622 Destination Address: 168.63.129.16 Destination Port: 80 Protocol: 6 Filter Information: Filter Run-Time ID: 71992 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0167_2",
+      "content": "EventID=3 Technique=T1021.002 Image=C:\\Program Files (x86)\\Microsoft\\Microsoft Search in Bing\\MicrosoftSearchInBing.exe DestinationIp=13.107.6.158 DestinationPort=443 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0167_3",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

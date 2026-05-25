@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0071",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-11",
+  "findings": [
+    {
+      "id": "f0071_0",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0071_1",
+      "content": "Threat report summary: activity from FINANCE-PC-11 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0071_2",
+      "content": "EventID=5447 Technique=T1053.005 A Windows Filtering Platform filter has been changed. Subject: Security ID: S-1-5-19 Account Name: NT AUTHORITY\\LOCAL SERVICE Process Information: Process ID: 2104 Provider Information: ID: {decc16ca-3f33-4346-be1e-8fb4ae0f3d62} Name: Microsoft Corporation Change Information: Change Type: Add Filter Information: ID: {56fa045d-72a3-43d3-b0c3-9d9a7192bb59} Name: File and Printer Sharing (NB-Name-In) Type: Not persistent Run-Time ID: 79023 Layer Information: ID: {a3b42c97-9f04-4672-b87e-cee9c483257f} Name: ALE Receive/Accept v6 Layer Run-Time ID: 46 Callout Information: ID: {00000000-0000-0000-00\u2026"
+    }
+  ]
+}

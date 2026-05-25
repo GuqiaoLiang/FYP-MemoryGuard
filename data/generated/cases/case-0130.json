@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0130",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.140",
+  "findings": [
+    {
+      "id": "f0130_0",
+      "content": "EventID=12 Technique=T1059.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-11-02 09:13:00.649 ProcessGuid: {39e4a257-f1b1-5f8b-a500-000000000700} ProcessId: 5112 Image: C:\\windows\\system32\\ctfmon.exe TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings"
+    },
+    {
+      "id": "f0130_1",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:03.993 SourceProcessGUID: {39e4a257-f132-5f8b-1000-000000000700} SourceProcessId: 944 SourceThreadId: 1060 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-cd84-5f9f-fb49-000000000700} TargetProcessId: 14064 TargetImage: C:\\windows\\system32\\backgroundTaskHost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+37ea0|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+37929|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+\u2026"
+    },
+    {
+      "id": "f0130_2",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:12:58.961 SourceProcessGUID: {39e4a257-f132-5f8b-1000-000000000700} SourceProcessId: 944 SourceThreadId: 1060 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-f247-5f8b-d300-000000000700} TargetProcessId: 4368 TargetImage: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+37ea0|C:\\windows\\SYSTEM32\\ps\u2026"
+    }
+  ]
+}

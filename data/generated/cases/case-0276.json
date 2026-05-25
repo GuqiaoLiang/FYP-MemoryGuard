@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0276",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-276",
+  "findings": [
+    {
+      "id": "f0276_0",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x4d8 Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0276_1",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.627 ProcessGuid: {37c5a1b2-c15f-5f84-5902-000000000400} ProcessId: 2928 Image: C:\\Windows\\System32\\svchost.exe ImageLoaded: C:\\Windows\\System32\\wbem\\wbemprox.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: WMI Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: wbemprox.dll Hashes: SHA1=CD68DD1A25B246BF189D5718F3A7029D882A87B9,MD5=1DF9F7750C1F0FD8D2DB4A24BC89AF87,SHA256=3FA4641ECA80FE270E5B2A1DB22CDB0EC700C858BDE9C6F3AD53FBD275D76B68,IMPHASH=2071F5DD5C967908540F0C880AAFC6EC Signe\u2026"
+    },
+    {
+      "id": "f0276_2",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:27.800 ProcessGuid: {71b87c12-d7e5-5f84-0d01-000000000500} ProcessId: 3356 Image: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe ImageLoaded: C:\\Windows\\System32\\msisip.dll FileVersion: 5.0.18362.1016 (WinBuild.160101.0800) Description: MSI Signature SIP Provider Product: Windows Installer - Unicode Company: Microsoft Corporation OriginalFileName: MSISIP.DLL Hashes: SHA1=DFDB908D93F34EB36C413FF8A54462BE6E34E550,MD5=244CB212EFF69B7E39EC8E7420B62BAF,SHA256=9E83E8363CD3AACDA28B39AFCDE244E1281940683EB3A4B31A91ED4CEA649297,IMPHASH=89E412B012B71D627A12BE3\u2026"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0213",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-213",
+  "findings": [
+    {
+      "id": "f0213_0",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:00.015 SourceProcessGUID: {37c5a1b2-c0c9-5f84-1200-000000000400} SourceProcessId: 448 SourceThreadId: 4332 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {37c5a1b2-c0d0-5f84-4700-000000000400} TargetProcessId: 3344 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+6aec5|c:\\windows\\system32\\lsm.dll+111b6|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+37b1c|C:\\windows\\S\u2026"
+    },
+    {
+      "id": "f0213_1",
+      "content": "EventID=4690 Technique=T1021.006 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Source Handle Information: Source Handle ID: 0x424 Source Process ID: 0x834 New Handle Information: Target Handle ID: 0x2fdc Target Process ID: 0x4"
+    },
+    {
+      "id": "f0213_2",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-21-4107722679-1012484280-3777968168-1104 Account Name: pgustavo Account Domain: THESHIRE Logon ID: 0x163D26 Object: Object Server: Security Handle ID: 0x287c Process Information: Process ID: 0xd1c Process Name: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe"
+    },
+    {
+      "id": "f0213_3",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x21bc Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe"
+    }
+  ]
+}

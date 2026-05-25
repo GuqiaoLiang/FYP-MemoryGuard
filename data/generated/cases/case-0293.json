@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0293",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-293",
+  "findings": [
+    {
+      "id": "f0293_0",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0293_1",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0293_2",
+      "content": "EventID=7 Technique=T1021.002 Image=C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded=C:\\Windows\\System32\\wintrust.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

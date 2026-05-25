@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0297",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0297",
+  "findings": [
+    {
+      "id": "f0297_0",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.916 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\rundll32.exe FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Windows host process (Rundll32) Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: RUNDLL32.EXE Hashes: SHA1=7662A8D2F23C3474DEC6EF8E2B0365B0B86714EE,MD5=F68AF942FD7CCC0E7BAB1A2335D2AD26,SHA256=11064E9EDC605BD5B0C0A505538A0D5FD7DE53883AF342F091687CAE8628ACD0,IMPHASH=F27A7FC3A53E74\u2026"
+    },
+    {
+      "id": "f0297_1",
+      "content": "EventID=4658 Technique=T1003.001 The handle to an object was closed. Subject : Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Handle ID: 0x8fc Process Information: Process ID: 0x17d4 Process Name: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "id": "f0297_2",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:05.838 ProcessGuid: {39e4a257-d445-5f8c-2c03-000000000700} ProcessId: 6100 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe TargetObject: HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed"
+    },
+    {
+      "id": "f0297_3",
+      "content": "EventID=5156 Technique=T1003.001 The Windows Filtering Platform has permitted a connection. Application Information: Process ID: 3428 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-08_063613\\guestagent\\windowsazureguestagent.exe Network Information: Direction: Outbound Source Address: 192.168.2.5 Source Port: 55509 Destination Address: 168.63.129.16 Destination Port: 80 Protocol: 6 Filter Information: Filter Run-Time ID: 69895 Layer Name: Connect Layer Run-Time ID: 48"
+    },
+    {
+      "id": "f0297_4",
+      "content": "EventID=11 Technique=T1003.001 File created: RuleName: - UtcTime: 2020-10-18 23:50:06.229 ProcessGuid: {39e4a257-f133-5f8b-3100-000000000700} ProcessId: 1556 Image: C:\\windows\\system32\\svchost.exe TargetFilename: C:\\Windows\\Prefetch\\RUNDLL32.EXE-B1101E56.pf CreationUtcTime: 2020-10-18 23:08:04.918"
+    }
+  ]
+}

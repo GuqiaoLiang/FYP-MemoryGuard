@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0039",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.49",
+  "findings": [
+    {
+      "id": "f0039_0",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:00:54.838 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: \\REGISTRY\\A\\{e311254a-70c6-4255-6fec-7ceab10cad46}\\LocalState User: DESKTOP-CQF82L6\\pedro"
+    },
+    {
+      "id": "f0039_1",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: DeleteKey UtcTime: 2022-07-05 21:01:39.375 ProcessGuid: {01e2a015-d098-62bd-0d00-000000000700} ProcessId: 724 Image: C:\\Windows\\system32\\svchost.exe TargetObject: \\REGISTRY\\A\\{99e38443-e075-4da3-8af7-652ad34182f3}\\Events\\{6f75e92f-ba37-406d-bde2-86b7790956ef} User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0039_2",
+      "content": "Threat report summary: activity from 192.0.2.49 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0039_3",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:02:26.507 ProcessGuid: {01e2a015-a5fb-62c4-7207-000000000700} ProcessId: 732 Image: C:\\Windows\\system32\\CompatTelRunner.exe TargetObject: \\REGISTRY\\A\\{199b735e-c0ff-36e4-981a-79057420f31e}\\Root\\InventoryDriverBinary\\c:/windows/system32/drivers/mssmbios.sys User: NT AUTHORITY\\SYSTEM"
+    }
+  ]
+}

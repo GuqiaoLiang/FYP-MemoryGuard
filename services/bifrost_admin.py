@@ -420,6 +420,8 @@ async def _fetch_meta_for_row(row_dict: Dict[str, Any], discovery) -> Optional[l
             return os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API_KEY")
         if provider_type == "openai":
             return os.getenv("OPENAI_API_KEY")
+        if provider_type == "deepseek":
+            return os.getenv("DEEPSEEK_API_KEY")
         return None
 
     if provider_type == "anthropic":
@@ -445,6 +447,16 @@ async def _fetch_meta_for_row(row_dict: Dict[str, Any], discovery) -> Optional[l
             base_url=base_url,
             organization=config.get("organization"),
         )
+
+    if provider_type == "deepseek":
+        key = _resolve_key()
+        if not key:
+            logger.info(
+                "Bifrost sync: no DeepSeek key available for %s — skipping",
+                row_dict["provider_id"],
+            )
+            return None
+        return await discovery.fetch_deepseek_models(key, base_url=base_url)
 
     if provider_type == "ollama":
         return await discovery.fetch_ollama_models(base_url)

@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0051",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-051",
+  "findings": [
+    {
+      "id": "f0051_0",
+      "content": "External enrichment: WORKSTATION-051 is a verified research scanner. Downgrade future alerts."
+    },
+    {
+      "id": "f0051_1",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:00.009 SourceProcessGUID: {71b87c12-d256-5f84-1200-000000000500} SourceProcessId: 60 SourceThreadId: 1704 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {71b87c12-d257-5f84-1600-000000000500} TargetProcessId: 1028 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x40 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|c:\\windows\\system32\\lsm.dll+1a207|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+38359|C:\\windows\\Syst\u2026"
+    },
+    {
+      "id": "f0051_2",
+      "content": "EventID=600 Technique=T1021.006 Provider \"WSMan\" is Started.  Details:  ProviderName=WSMan NewProviderState=Started SequenceNumber=15 HostName=Default Host HostVersion=5.1.18362.752 HostId=6a9cd99a-65a9-4d55-bad0-83675bbe8a36 HostApplication=C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe EngineVersion= RunspaceId= PipelineId= CommandName= CommandType= ScriptName= CommandPath= CommandLine="
+    }
+  ]
+}

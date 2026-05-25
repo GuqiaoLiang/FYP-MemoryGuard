@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0003",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.13",
+  "findings": [
+    {
+      "id": "f0003_0",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:00:51.128 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d09c-62bd-2700-000000000700} TargetProcessId: 1512 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0003_1",
+      "content": "EventID=13 Technique=T1070.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2022-07-05 21:02:25.376 ProcessGuid: {01e2a015-a5fb-62c4-7207-000000000700} ProcessId: 732 Image: C:\\Windows\\system32\\CompatTelRunner.exe TargetObject: \\REGISTRY\\A\\{199b735e-c0ff-36e4-981a-79057420f31e}\\Root\\InventoryApplication\\000023dec64109f48b736d67353d97f8ccae00000904\\(Default) Details: (Empty) User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0003_2",
+      "content": "Threat report summary: activity from 192.0.2.13 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0003_3",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:02:32.452 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d128-62bd-b000-000000000700} TargetProcessId: 6504 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0003_4",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:01:11.022 ProcessGuid: {01e2a015-d098-62bd-0d00-000000000700} ProcessId: 724 Image: C:\\Windows\\system32\\svchost.exe TargetObject: \\REGISTRY\\A\\{99e38443-e075-4da3-8af7-652ad34182f3}\\Events\\{a59a70a2-26d3-482b-87c4-4b0e9f00e13f} User: NT AUTHORITY\\SYSTEM"
+    }
+  ]
+}

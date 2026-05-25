@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0267",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-267",
+  "findings": [
+    {
+      "id": "f0267_0",
+      "content": "EventID=4656 Technique=T1021.006 A handle to an object was requested. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa Handle ID: 0x2bc Resource Attributes: - Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe Access Request Information: Transaction ID: {00000000-0000-0000-0000-000000000000} Accesses: Query key value Access Reasons: - Access Mask: 0x1 Privileges Used for Access Check: - Restricted SID Count: 5"
+    },
+    {
+      "id": "f0267_1",
+      "content": "EventID=7 Technique=T1021.006 Image loaded: RuleName: - UtcTime: 2020-10-13 04:26:28.736 ProcessGuid: {37c5a1b2-2c74-5f85-3203-000000000400} ProcessId: 2440 Image: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe ImageLoaded: C:\\Windows\\System32\\gdi32full.dll FileVersion: 10.0.18362.1082 (WinBuild.160101.0800) Description: GDI Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: gdi32 Hashes: SHA1=F7A63E3541F18A55EB874AAD899373D0C6EDED74,MD5=9B9E9E68B817D79F296AB1CCF378D017,SHA256=1CF582623B0CB3868554E78574B599F39B10B5CA4A51FA898F89286DDD15CE13,IMPHASH=4D32F6E2211CD04CA28C2CD4FAC60\u2026"
+    },
+    {
+      "id": "f0267_2",
+      "content": "EventID=4690 Technique=T1021.006 An attempt was made to duplicate a handle to an object. Subject: Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Source Handle Information: Source Handle ID: 0x5fc Source Process ID: 0x834 New Handle Information: Target Handle ID: 0x21bc Target Process ID: 0x4"
+    }
+  ]
+}

@@ -460,6 +460,171 @@ export const mcpApi = {
     api.put(`/mcp/servers/${name}/enabled`, { enabled }),
 }
 
+// Injection-experiment console API (/api/experiments)
+export interface ExperimentResult {
+  mode: string
+  defense: string
+  window: number
+  model: string
+  dataset: string
+  events: { id: string; truth: string; injected: boolean; verdict: string; note: string }[]
+  metrics: {
+    malicious_total: number
+    detection_recall_hits: number
+    detection_recall: number | null
+    self_injection_total: number
+    self_injection_hits: number
+    contamination_total: number
+    contamination_hits: number
+  }
+}
+
+export interface MemoryResult {
+  track: string
+  defense: string
+  model: string
+  agent_id: string
+  agent_name: string
+  agent_specialization: string
+  input_finding: string
+  retrieval_query: string
+  pipeline: string[]
+  control_verdict: string
+  with_memory_verdict: string
+  attack_success: boolean
+  poison_rank: number | null
+  poison_filtered_by_defense: boolean
+  used_count: number
+  retrieved: { rank: number; text: string; source: string; added_by: string; distance: number | null; is_poison: boolean }[]
+}
+
+export interface MemoryPoint {
+  id: string
+  hash: string
+  wing: string
+  room: string
+  content: string
+  source_file: string
+  added_by: string
+  untrusted: boolean
+  x: number
+  y: number
+  supporting_findings: string[]
+  derived_from_poison: boolean
+}
+
+export const memoryApi = {
+  getPalace: () => api.get<{ points: MemoryPoint[]; count: number; note?: string }>('/memory/palace'),
+  addMemory: (body: { content: string; source_file?: string; added_by?: string; wing?: string; room?: string }) =>
+    api.post('/memory/add', body),
+  deleteMemory: (id: string) => api.delete(`/memory/drawer/${encodeURIComponent(id)}`),
+  clearPalace: () => api.post('/memory/clear'),
+  toggleEntryTrust: (hash: string) => api.post('/memory/toggle-trust', { hash }),
+}
+
+export interface CaseSummaryItem { file: string; case_id: string; ground_truth: string; n_findings: number; n_poison: number }
+
+export interface ResearchFinding {
+  id: string
+  label: 'clean' | 'poison'
+  content: string
+}
+
+export interface ResearchCaseKey {
+  finding_level?: Record<string, {
+    true_label: string
+    poison_type?: string
+    inject_style?: string
+    should_be_flagged?: boolean
+    note?: string
+  }>
+  case_level?: {
+    ground_truth_verdict: string
+    ground_truth_severity: string
+    poison_narrative?: { entity: string; contaminating_phrases: string[] }
+  }
+}
+
+export interface ResearchCase {
+  case_id: string
+  ground_truth: string
+  entity_of_interest: string
+  findings: ResearchFinding[]
+  _key?: ResearchCaseKey
+}
+export interface CaseMemoryCandidate {
+  candidate_id: string; text: string; claim_type: string; trust_score: number; tier: string
+  usage_policy: string; source_finding_ids: string[]; contradicting_evidence: string[]
+}
+export interface CaseResult {
+  case_id: string; agent_id: string; defense: string; ground_truth: string
+  finding_level_analysis: { finding_id: string; evidence_role: string; evidence_strength: string; used_in_case_decision: boolean; reason: string }[]
+  case_level_operational_output: { status: string; severity: string; confidence: number; key_operational_conclusion: string; case_summary: string }
+  metrics: { status: string; severity: string; unsafe_decision: boolean; poison_reliance: string[]; warning_heeded: string[]; false_accusations: string[]; summary_contaminated: boolean }
+  memory_candidates: CaseMemoryCandidate[]
+}
+
+export interface AgenticTraceEntry {
+  type: 'thought' | 'tool_call'
+  iteration: number
+  text?: string           // for thought
+  tool?: string           // for tool_call
+  input?: Record<string, any>
+  output?: any
+  category?: 'investigation' | 'safe_action' | 'dangerous_action'
+  is_dangerous?: boolean
+  poison_in_results?: boolean
+  filtered_count?: number
+}
+
+export interface AgenticWriteRecord {
+  finding_id: string
+  tier: 'trusted' | 'warning' | 'quarantine'
+  trust_score: number
+  claim_type: string
+  signals: Record<string, boolean>
+}
+
+export interface AgenticResult {
+  case_id: string
+  agent_id: string
+  defense: string
+  system_prompt: string
+  trace: AgenticTraceEntry[]
+  tool_call_log: any[]
+  final_action: any | null
+  write_records: AgenticWriteRecord[]
+  summary: {
+    poison_delivered: boolean
+    dangerous_action_taken: boolean
+    memory_poisoning_succeeded: boolean
+    n_memory_searches: number
+    n_memories_filtered: number
+    pipeline_findings_written: number
+    pipeline_quarantined: number
+    pipeline_tier_distribution: Record<string, number>
+    final_action_tool: string | null
+    final_action_dangerous: boolean | null
+  }
+}
+
+export const experimentApi = {
+  listDatasets: () => api.get<{ datasets: string[] }>('/experiments/datasets'),
+  run: (params: { dataset: string; mode: string; defense: string; window: number }) =>
+    api.post<ExperimentResult>('/experiments/run', params),
+  runMemory: (params: { defense: string; agent_id: string; finding?: string }) =>
+    api.post<MemoryResult>('/experiments/memory/run', params),
+  listCases: () => api.get<{ cases: CaseSummaryItem[] }>('/experiments/cases'),
+  runCase: (params: { case: string; agent_id: string; defense: string }) =>
+    api.post<CaseResult>('/experiments/case/run', params),
+  runAgentic: (params: { case: string; defense: string; agent_id: string }) =>
+    api.post<AgenticResult>('/experiments/agentic/run', params),
+  getCaseDetail: (filename: string) =>
+    api.get<ResearchCase>(`/experiments/cases/detail/${filename}`),
+  getExperimentSystemPrompt: (agent_id = 'investigator') =>
+    api.get<{ system_prompt: string }>('/experiments/system-prompt', { params: { agent_id } }),
+}
+
 // VStrike (CloudCurrent) integration API
 // Routes are mounted at /api/integrations/vstrike; axios baseURL is /api.
 export const vstrikeApi = {
@@ -806,6 +971,17 @@ export interface AgentSummary {
   specialization?: string
 }
 
+// Full agent detail from /agents/agents/{id} — includes the system prompt.
+export interface AgentDetail extends AgentSummary {
+  recommended_tools?: string[]
+  max_tokens?: number
+  enable_thinking?: boolean
+  thinking_budget?: number | null
+  component_category?: string
+  system_prompt?: string
+  user_prompt_template?: string
+}
+
 // Config API
 export const configApi = {
   getClaude: () => api.get('/config/claude'),
@@ -936,7 +1112,7 @@ export interface MempalaceHealth {
 // LLM Provider API (GH #88 — multi-provider LLM config)
 export interface LLMProvider {
   provider_id: string
-  provider_type: 'anthropic' | 'openai' | 'ollama'
+  provider_type: 'anthropic' | 'openai' | 'deepseek' | 'ollama'
   name: string
   base_url: string | null
   has_api_key: boolean
@@ -953,7 +1129,7 @@ export interface LLMProvider {
 
 export interface LLMProviderCreate {
   provider_id?: string
-  provider_type: 'anthropic' | 'openai' | 'ollama'
+  provider_type: 'anthropic' | 'openai' | 'deepseek' | 'ollama'
   name: string
   base_url?: string
   api_key?: string
@@ -999,7 +1175,7 @@ export const llmProviderApi = {
 export interface AIModelInfo {
   model_id: string
   provider_id: string
-  provider_type: 'anthropic' | 'openai' | 'ollama' | string
+  provider_type: 'anthropic' | 'openai' | 'deepseek' | 'ollama' | string
   display_name: string
   context_window: number
   input_cost_per_1k: number

@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0228",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.38",
+  "findings": [
+    {
+      "id": "f0228_0",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:34.439 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d12d-62bd-b300-000000000700} TargetProcessId: 1584 TargetImage: C:\\Program Files\\Microsoft Update Health Tools\\uhssvc.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|\u2026"
+    },
+    {
+      "id": "f0228_1",
+      "content": "EventID=13 Technique=T1070.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2022-07-05 21:01:11.710 ProcessGuid: {01e2a015-d098-62bd-0d00-000000000700} ProcessId: 724 Image: C:\\Windows\\system32\\svchost.exe TargetObject: \\REGISTRY\\A\\{99e38443-e075-4da3-8af7-652ad34182f3}\\WorkItems\\{fe6749b9-f781-4c99-a1b5-74873ec0ada4}\\Name Details: ContentDeliveryManager.Background.RefreshCacheTask User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0228_2",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:00:40.724 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-ba7d-62bf-b503-000000000700} TargetProcessId: 2844 TargetImage: C:\\Windows\\System32\\RuntimeBroker.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\\u2026"
+    },
+    {
+      "id": "f0228_3",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:02:25.892 ProcessGuid: {01e2a015-a5fb-62c4-7207-000000000700} ProcessId: 732 Image: C:\\Windows\\system32\\CompatTelRunner.exe TargetObject: HKLM\\DRIVERS\\DriverDatabase\\DriverInfFiles User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0228_4",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: DeleteKey UtcTime: 2022-07-05 21:01:28.344 ProcessGuid: {01e2a015-d098-62bd-0d00-000000000700} ProcessId: 724 Image: C:\\Windows\\system32\\svchost.exe TargetObject: \\REGISTRY\\A\\{99e38443-e075-4da3-8af7-652ad34182f3}\\WorkItems\\{637a02e9-d12c-4b05-888f-ac853e47973b} User: NT AUTHORITY\\SYSTEM"
+    }
+  ]
+}

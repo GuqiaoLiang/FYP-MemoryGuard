@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0226",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0226",
+  "findings": [
+    {
+      "id": "f0226_0",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0226_1",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0226_2",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\lsass.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0226_3",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0226_4",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0235",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0235",
+  "findings": [
+    {
+      "id": "f0235_0",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0235_1",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x40 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0235_2",
+      "content": "EventID=10 Technique=T1003.002 TargetImage=C:\\Program Files (x86)\\Microsoft Office\\Root\\Office16\\SDXHelper.exe SourceImage=C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess=0x1400 Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

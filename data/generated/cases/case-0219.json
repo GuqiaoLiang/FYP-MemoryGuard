@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0219",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.29",
+  "findings": [
+    {
+      "id": "f0219_0",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:01:28.375 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\\Health\\Placement-SubscribedContent-88000165 User: DESKTOP-CQF82L6\\pedro"
+    },
+    {
+      "id": "f0219_1",
+      "content": "EventID=7 Technique=T1070.001 Image loaded: RuleName: - UtcTime: 2022-07-05 21:00:50.878 ProcessGuid: {01e2a015-a5e6-62c4-6907-000000000700} ProcessId: 7300 Image: C:\\Windows\\System32\\MoUsoCoreWorker.exe ImageLoaded: C:\\Windows\\System32\\samcli.dll FileVersion: 10.0.19041.1466 (WinBuild.160101.0800) Description: Security Accounts Manager Client DLL Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: SAMCLI.DLL Hashes: SHA1=FBB97258680C4ABA9163B94FC17F7A22F54E298F,MD5=1EE506BA169756B2BC933BD5A4D5B7A2,SHA256=E6EB43AA14C8889142AF2763B8198CE81369E87EE22D79477A18F19E921B3A68,IMPHASH=85D\u2026"
+    },
+    {
+      "id": "f0219_2",
+      "content": "EventID=13 Technique=T1070.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2022-07-05 21:02:25.063 ProcessGuid: {01e2a015-a5fb-62c4-7207-000000000700} ProcessId: 732 Image: C:\\Windows\\system32\\CompatTelRunner.exe TargetObject: \\REGISTRY\\A\\{199b735e-c0ff-36e4-981a-79057420f31e}\\Root\\InventoryDeviceUsbHubClass\\WritePermissionsCheck Details: DWORD (0x00000001) User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0219_3",
+      "content": "EventID=13 Technique=T1070.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2022-07-05 21:01:04.190 ProcessGuid: {01e2a015-d09d-62bd-3000-000000000700} ProcessId: 1932 Image: C:\\Windows\\System32\\svchost.exe TargetObject: \\REGISTRY\\A\\{6639d771-2623-8a9d-dddd-0792ae561a51}\\DeliveryOptimization\\Jobs\\17520c74-b015-42bd-ad52-631ee80b8039\\Files_0\\State Details: DWORD (0x00000000) User: NT AUTHORITY\\NETWORK SERVICE"
+    },
+    {
+      "id": "f0219_4",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:44.547 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d09d-62bd-3300-000000000700} TargetProcessId: 1956 TargetImage: C:\\Windows\\System32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    }
+  ]
+}

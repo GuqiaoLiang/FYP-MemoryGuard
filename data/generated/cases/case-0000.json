@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0000",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0000",
+  "findings": [
+    {
+      "id": "f0000_0",
+      "content": "Threat report summary: activity from svc_account_0000 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0000_1",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:05.838 ProcessGuid: {39e4a257-d445-5f8c-2c03-000000000700} ProcessId: 6100 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\SystemCertificates\\Disallowed\\CRLs"
+    },
+    {
+      "id": "f0000_2",
+      "content": "EventID=4663 Technique=T1003.001 An attempt was made to access an object. Subject: Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment Handle ID: 0x8fc Resource Attributes: - Process Information: Process ID: 0x17d4 Process Name: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    }
+  ]
+}

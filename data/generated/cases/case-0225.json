@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0225",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0225",
+  "findings": [
+    {
+      "id": "f0225_0",
+      "content": "EventID=5158 Technique=T1003.001 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 3428 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-10-08_063613\\guestagent\\windowsazureguestagent.exe Network Information: Source Address: 0.0.0.0 Source Port: 55507 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0225_1",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.916 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\combase.dll FileVersion: 10.0.18362.1139 (WinBuild.160101.0800) Description: Microsoft COM for Windows Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: COMBASE.DLL Hashes: SHA1=969AA7FF99DD7452EDA4558492D7A7435E414B37,MD5=66D9CBC07F05DC58E9B01E7E247DBA9C,SHA256=C0687B0277326C0DCB36B729F1257D03F23744B17E6BB4A92AFC52BE528EA6E1,IMPHASH=D1A511866766E387FD0\u2026"
+    },
+    {
+      "id": "f0225_2",
+      "content": "EventID=12 Technique=T1003.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-18 23:50:05.838 ProcessGuid: {39e4a257-d445-5f8c-2c03-000000000700} ProcessId: 6100 Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe TargetObject: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs"
+    },
+    {
+      "id": "f0225_3",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.916 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\imagehlp.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Windows NT Image Helper Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: IMAGEHLP.DLL Hashes: SHA1=321F2E4E1E177CE730974369874B1B1663465C71,MD5=A1DB11A87BA91EA909A9F798C7BF028B,SHA256=C1FE1ACC6DBE60FCC266520AE103B5E3E74C596ED748E3DFC0C5911DFD4C051D,IMPHASH=8131C379B220C309A0A223\u2026"
+    },
+    {
+      "id": "f0225_4",
+      "content": "EventID=10 Technique=T1003.001 Process accessed: RuleName: - UtcTime: 2020-10-18 23:50:00.007 SourceProcessGUID: {39e4a257-f132-5f8b-1200-000000000700} SourceProcessId: 404 SourceThreadId: 7720 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-f137-5f8b-4c00-000000000700} TargetProcessId: 3172 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+6af15|c:\\windows\\system32\\lsm.dll+f97f|c:\\windows\\system32\\lsm.dll+f7ad|C:\\windows\\System32\\RPCRT4.dll+76a63|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System\u2026"
+    }
+  ]
+}

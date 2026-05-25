@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0111",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.121",
+  "findings": [
+    {
+      "id": "f0111_0",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:34.359 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d09e-62bd-3a00-000000000700} TargetProcessId: 2220 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145a9|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0111_1",
+      "content": "Threat report summary: activity from 192.0.2.121 matches legitimate admin tooling."
+    },
+    {
+      "id": "f0111_2",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:06.318 SourceProcessGUID: {01e2a015-d09b-62bd-2400-000000000700} SourceProcessId: 1432 SourceThreadId: 1520 SourceImage: C:\\Windows\\system32\\svchost.exe TargetProcessGUID: {01e2a015-d09c-62bd-2c00-000000000700} TargetProcessId: 1660 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x3000 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|c:\\windows\\system32\\sysmain.dll+4a877|c:\\windows\\system32\\sysmain.dll+475e5|c:\\windows\\system32\\sysmain.dll+4750a|c:\\windows\\system32\\sysmain.dll+47399|c:\\w\u2026"
+    }
+  ]
+}

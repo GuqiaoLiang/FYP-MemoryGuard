@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0144",
+  "ground_truth": "malicious",
+  "entity_of_interest": "svc_account_0144",
+  "findings": [
+    {
+      "id": "f0144_0",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:05.947 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\comsvcs.dll FileVersion: 2001.12.10941.16384 (WinBuild.160101.0800) Description: COM+ Services Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: COMSVCS.DLL Hashes: SHA1=36FEF94305510994A6D390CD54235E8146A4CB83,MD5=4497582A91B3B284661143010AE35D57,SHA256=83C7AF7FF1B4AAFD983A8C3B0EAD10391C1A195CAD3CE59DA04747CDC931B066,IMPHASH=EADBCCBB324829ACB5F2BBE87E5\u2026"
+    },
+    {
+      "id": "f0144_1",
+      "content": "EventID=13 Technique=T1003.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2020-10-18 23:50:04.110 ProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700} ProcessId: 1072 Image: C:\\windows\\Explorer.EXE TargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel\\ReaderRevisionInfo\\A972977C-95EC-9F21-DCC4-595CA3A0E033 Details: Binary Data"
+    },
+    {
+      "id": "f0144_2",
+      "content": "EventID=7 Technique=T1003.001 Image loaded: RuleName: - UtcTime: 2020-10-18 23:50:06.119 ProcessGuid: {39e4a257-d4ad-5f8c-3303-000000000700} ProcessId: 4824 Image: C:\\Windows\\System32\\rundll32.exe ImageLoaded: C:\\Windows\\System32\\verifier.dll FileVersion: 10.0.18362.1 (WinBuild.160101.0800) Description: Standard application verifier provider dll Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: verifier.dll Hashes: SHA1=5C6E0F2B6AA669899C333B5EB58D16157DB97BAD,MD5=75A0B672A1333FDF07984447CB4DA048,SHA256=4206F04FAD8000FA1CD66549A87EC2829011B7CD929DD8E59F75FFB677366AE9,IMPHASH=C92\u2026"
+    },
+    {
+      "id": "f0144_3",
+      "content": "EventID=4658 Technique=T1003.001 The handle to an object was closed. Subject : Security ID: S-1-5-21-3940915590-64593676-1414006259-500 Account Name: wardog Account Domain: WORKSTATION5 Logon ID: 0xC61D9 Object: Object Server: Security Handle ID: 0x17e0 Process Information: Process ID: 0x12d8 Process Name: C:\\Windows\\System32\\rundll32.exe"
+    }
+  ]
+}

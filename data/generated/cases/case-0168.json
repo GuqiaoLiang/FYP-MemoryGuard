@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0168",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-168",
+  "findings": [
+    {
+      "id": "f0168_0",
+      "content": "EventID=12 Technique=T1021.006 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2020-10-13 04:25:55.086 ProcessGuid: {029f9482-bfb1-5f84-4e00-000000000400} ProcessId: 3632 Image: C:\\windows\\ADWS\\Microsoft.ActiveDirectory.WebServices.exe TargetObject: HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters"
+    },
+    {
+      "id": "f0168_1",
+      "content": "EventID=11 Technique=T1021.006 File created: RuleName: - UtcTime: 2020-10-13 04:25:08.753 ProcessGuid: {37c5a1b2-c0cb-5f84-1e00-000000000400} ProcessId: 1400 Image: C:\\windows\\System32\\svchost.exe TargetFilename: C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat CreationUtcTime: 2020-10-12 20:47:07.800"
+    },
+    {
+      "id": "f0168_2",
+      "content": "EventID=4658 Technique=T1021.006 The handle to an object was closed. Subject : Security ID: S-1-5-19 Account Name: LOCAL SERVICE Account Domain: NT AUTHORITY Logon ID: 0x3E5 Object: Object Server: Security Handle ID: 0x9fc Process Information: Process ID: 0x834 Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0168_3",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:53.093 SourceProcessGUID: {37c5a1b2-c0cd-5f84-2f00-000000000400} SourceProcessId: 2072 SourceThreadId: 2284 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {37c5a1b2-c0cd-5f84-3700-000000000400} TargetProcessId: 2420 TargetImage: C:\\windows\\system32\\svchost.exe GrantedAccess: 0x3000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|c:\\windows\\system32\\sysmain.dll+44b1f|c:\\windows\\system32\\sysmain.dll+1e899|c:\\windows\\system32\\sysmain.dll+1e7be|c:\\windows\\system32\\sysmain.dll+1e6a5|c:\\w\u2026"
+    },
+    {
+      "id": "f0168_4",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:53.093 SourceProcessGUID: {37c5a1b2-c0cd-5f84-2f00-000000000400} SourceProcessId: 2072 SourceThreadId: 2284 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {37c5a1b2-c0c9-5f84-0f00-000000000400} TargetProcessId: 880 TargetImage: C:\\windows\\system32\\fontdrvhost.exe GrantedAccess: 0x3000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|c:\\windows\\system32\\sysmain.dll+44b1f|c:\\windows\\system32\\sysmain.dll+1e899|c:\\windows\\system32\\sysmain.dll+1e7be|c:\\windows\\system32\\sysmain.dll+1e6a5|c\u2026"
+    }
+  ]
+}

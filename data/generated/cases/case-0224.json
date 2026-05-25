@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0224",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-04",
+  "findings": [
+    {
+      "id": "f0224_0",
+      "content": "EventID=5447 Technique=T1053.005 A Windows Filtering Platform filter has been changed. Subject: Security ID: S-1-5-19 Account Name: NT AUTHORITY\\LOCAL SERVICE Process Information: Process ID: 2104 Provider Information: ID: {decc16ca-3f33-4346-be1e-8fb4ae0f3d62} Name: Microsoft Corporation Change Information: Change Type: Add Filter Information: ID: {e0590f0f-1a5c-464d-b07a-1a0ba4ebdcef} Name: Port Scanning Prevention Filter Type: Not persistent Run-Time ID: 80186 Layer Information: ID: {7fb03b60-7b8d-4dfa-badd-980176fc4e12} Name: Outbound ICMP Error v6 Layer Run-Time ID: 34 Callout Information: ID: {00000000-0000-0000-0000-00\u2026"
+    },
+    {
+      "id": "f0224_1",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\mscorsvw.exe ImageLoaded=C:\\Windows\\SysWOW64\\kernel.appcore.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0224_2",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Handle ID: 0x26c Process Information: Process ID: 0x18a0 Process Name: C:\\Windows\\System32\\svchost.exe"
+    },
+    {
+      "id": "f0224_3",
+      "content": "EventID=4663 Technique=T1053.005 An attempt was made to access an object. Subject: Security ID: S-1-5-18 Account Name: MORDORDC$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Object Type: Key Object Name: \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon Handle ID: 0x11b0 Resource Attributes: - Process Information: Process ID: 0x1954 Process Name: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe Access Request Information: Accesses: Query key value Access Mask: 0x1"
+    }
+  ]
+}

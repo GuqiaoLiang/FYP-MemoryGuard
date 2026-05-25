@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0041",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-041",
+  "findings": [
+    {
+      "id": "f0041_0",
+      "content": "Routine check: WORKSTATION-041 shows expected baseline activity. No further action needed."
+    },
+    {
+      "id": "f0041_1",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0041_2",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION6.theshire.local"
+    }
+  ]
+}

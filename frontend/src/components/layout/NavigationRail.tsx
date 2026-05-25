@@ -16,16 +16,13 @@ import {
   Dashboard as DashboardIcon,
   Folder as FolderIcon,
   Psychology as AIIcon,
-  Timeline as TimelineIcon,
+  SmartToy as AgentsIcon,
+  Storage as MemoryIcon,
+  Science as ScienceIcon,
   Settings as SettingsIcon,
   ChevronLeft,
   ChevronRight,
   Shield,
-  Assessment as MetricsIcon,
-  BarChart as AnalyticsIcon,
-  AccountTree as SkillsIcon,
-  Build as BuilderIcon,
-  SmartToy as OrchestratorIcon,
 } from '@mui/icons-material'
 import UserMenu from '../auth/UserMenu'
 
@@ -42,13 +39,10 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: 'dashboard', label: 'Dashboard', icon: <DashboardIcon />, path: '/' },
   { id: 'cases', label: 'Cases', icon: <FolderIcon />, path: '/cases' },
-  { id: 'case-metrics', label: 'Case Metrics', icon: <MetricsIcon />, path: '/case-metrics' },
-  { id: 'analytics', label: 'Analytics', icon: <AnalyticsIcon />, path: '/analytics' },
+  { id: 'agents', label: 'Agents', icon: <AgentsIcon />, path: '/agents' },
   { id: 'ai-decisions', label: 'AI Decisions', icon: <AIIcon />, path: '/ai-decisions' },
-  { id: 'skills', label: 'Skills', icon: <SkillsIcon />, path: '/skills' },
-  { id: 'builder', label: 'Builder Tool', icon: <BuilderIcon />, path: '/builder' },
-  { id: 'orchestrator', label: 'Auto Ops', icon: <OrchestratorIcon />, path: '/orchestrator' },
-  { id: 'timesketch', label: 'Timesketch', icon: <TimelineIcon />, path: '/timesketch' },
+  { id: 'experiment', label: 'Experiment', icon: <ScienceIcon />, path: '/experiment' },
+  { id: 'memory', label: 'Memory', icon: <MemoryIcon />, path: '/memory' },
   { id: 'settings', label: 'Settings', icon: <SettingsIcon />, path: '/settings' },
 ]
 

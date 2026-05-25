@@ -58,6 +58,7 @@ import {
 } from '../../services/api'
 import { notificationService } from '../../services/notifications'
 import { createLogger } from '../../services/logger'
+import MarkdownMessage from './MarkdownMessage'
 
 const logger = createLogger('ClaudeDrawer')
 
@@ -367,6 +368,15 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
                   } else if (event.type === 'text') {
                     currentText += event.content
                     setStreamingText(currentText)
+                  } else if (event.type === 'tool_use') {
+                    const names = (event.tools || [])
+                      .map((t: any) => t?.name)
+                      .filter(Boolean)
+                      .join(', ')
+                    if (names) {
+                      currentText += `\n\n🔧 *Calling tools: ${names}*\n\n`
+                      setStreamingText(currentText)
+                    }
                   }
                 }
               }
@@ -584,6 +594,17 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
                   } else if (event.type === 'text') {
                     currentText += event.content
                     setStreamingText(currentText)
+                  } else if (event.type === 'tool_use') {
+                    // Name the tools the agent is calling instead of an opaque
+                    // placeholder. Rendered inline (and persisted) as markdown.
+                    const names = (event.tools || [])
+                      .map((t: any) => t?.name)
+                      .filter(Boolean)
+                      .join(', ')
+                    if (names) {
+                      currentText += `\n\n🔧 *Calling tools: ${names}*\n\n`
+                      setStreamingText(currentText)
+                    }
                   }
                 }
               }
@@ -593,7 +614,7 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
           reader.releaseLock()
         }
       }
-      
+
       if (currentText) {
         textContent.push({ type: 'text', text: currentText })
       }
@@ -761,7 +782,7 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
   const renderContent = (content: string | ContentBlock[], messageIndex?: number) => {
     if (typeof content === 'string') {
       logger.render(`Rendering string content: ${content.length} chars`, { preview: content.substring(0, 100) })
-      return <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>{content}</Typography>
+      return <MarkdownMessage>{content}</MarkdownMessage>
     }
 
     if (!Array.isArray(content)) {
@@ -779,7 +800,7 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
       const collapsed = collapsedThinking[thinkingKey] ?? false
       return (
         <Box key={i} sx={{ mb: 1 }}>
-          {b.type === 'text' && b.text && <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>{b.text}</Typography>}
+          {b.type === 'text' && b.text && <MarkdownMessage>{b.text}</MarkdownMessage>}
           {b.type === 'image' && b.source && <img src={`data:${b.source.media_type};base64,${b.source.data}`} alt="" style={{ maxWidth: '100%', borderRadius: 8, marginTop: 8 }} />}
           {b.type === 'thinking' && b.text && (
             <Box sx={{
@@ -1176,10 +1197,10 @@ export default function ClaudeDrawer({ open, onClose, initialMessages, initialAg
               <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary', mb: 0.5, display: 'block' }}>
                 DeepTempo
               </Typography>
-              <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>{streamingText}</Typography>
+              <MarkdownMessage>{streamingText}</MarkdownMessage>
             </Box>
           )}
-          
+
           {loading && !streamingText && !isThinking && <Box display="flex" justifyContent="center" my={2}><CircularProgress size={20} /></Box>}
           <div ref={messagesEndRef} />
         </Box>

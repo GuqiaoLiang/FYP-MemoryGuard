@@ -28,7 +28,7 @@ import {
 import RefreshIcon from '@mui/icons-material/Refresh'
 import { llmProviderApi, LLMProvider, LLMProviderCreate } from '../../services/api'
 
-type ProviderType = 'anthropic' | 'openai' | 'ollama'
+type ProviderType = 'anthropic' | 'openai' | 'deepseek' | 'ollama'
 
 interface Props {
   existing: LLMProvider | null
@@ -42,12 +42,14 @@ const STEPS = ['Provider', 'Connection', 'Test & Save']
 const DEFAULT_BASE_URLS: Record<ProviderType, string> = {
   anthropic: '',
   openai: 'https://api.openai.com/v1',
+  deepseek: 'https://api.deepseek.com',
   ollama: 'http://localhost:11434',
 }
 
 const DEFAULT_MODEL: Record<ProviderType, string> = {
   anthropic: 'claude-sonnet-4-5-20250929',
   openai: 'gpt-4o-mini',
+  deepseek: 'deepseek-v4-pro',
   ollama: 'llama3.1:8b',
 }
 
@@ -213,6 +215,7 @@ export default function LLMProviderDialog({ existing, onClose, onSaved, onError 
       >
         <FormControlLabel value="ollama" control={<Radio />} label="Ollama (local or remote)" />
         <FormControlLabel value="openai" control={<Radio />} label="OpenAI (or OpenAI-compatible)" />
+        <FormControlLabel value="deepseek" control={<Radio />} label="DeepSeek" />
         <FormControlLabel value="anthropic" control={<Radio />} label="Anthropic (additional account)" />
       </RadioGroup>
     </FormControl>

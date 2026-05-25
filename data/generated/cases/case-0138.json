@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0138",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.148",
+  "findings": [
+    {
+      "id": "f0138_0",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:01:10.913 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: \\REGISTRY\\A\\{e311254a-70c6-4255-6fec-7ceab10cad46}\\LocalState User: DESKTOP-CQF82L6\\pedro"
+    },
+    {
+      "id": "f0138_1",
+      "content": "EventID=13 Technique=T1070.001 Registry value set: RuleName: - EventType: SetValue UtcTime: 2022-07-05 21:00:52.862 ProcessGuid: {01e2a015-a5db-62c4-4c07-000000000700} ProcessId: 1896 Image: C:\\Windows\\system32\\taskhostw.exe TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState\\MLMOD\\LastRefreshAttempted Details: QWORD (0x01d890b2-0x5006c7aa) User: NT AUTHORITY\\SYSTEM"
+    },
+    {
+      "id": "f0138_2",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:00:45.911 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d09a-62bd-1700-000000000700} TargetProcessId: 692 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145d4|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSer\u2026"
+    }
+  ]
+}

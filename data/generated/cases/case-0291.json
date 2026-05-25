@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0291",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.101",
+  "findings": [
+    {
+      "id": "f0291_0",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:02:21.485 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d0d9-62bd-8a00-000000000700} TargetProcessId: 1456 TargetImage: C:\\Windows\\System32\\RuntimeBroker.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\\u2026"
+    },
+    {
+      "id": "f0291_1",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:01:24.704 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: \\REGISTRY\\A\\{e311254a-70c6-4255-6fec-7ceab10cad46}\\LocalState User: DESKTOP-CQF82L6\\pedro"
+    },
+    {
+      "id": "f0291_2",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:00:45.911 SourceProcessGUID: {01e2a015-d09b-62bd-2100-000000000700} SourceProcessId: 1244 SourceThreadId: 1376 SourceImage: C:\\Windows\\System32\\VBoxService.exe TargetProcessGUID: {01e2a015-d09b-62bd-2000-000000000700} TargetProcessId: 1220 TargetImage: C:\\Windows\\system32\\svchost.exe GrantedAccess: 0x1400 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\VBoxService.exe+13357|C:\\Windows\\System32\\VBoxService.exe+145ff|C:\\Windows\\System32\\VBoxService.exe+1487e|C:\\Windows\\System32\\VBoxSe\u2026"
+    },
+    {
+      "id": "f0291_3",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:01:33.329 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: \\REGISTRY\\A\\{e311254a-70c6-4255-6fec-7ceab10cad46}\\LocalState User: DESKTOP-CQF82L6\\pedro"
+    },
+    {
+      "id": "f0291_4",
+      "content": "EventID=7 Technique=T1070.001 Image loaded: RuleName: - UtcTime: 2022-07-05 21:02:28.694 ProcessGuid: {01e2a015-a6e4-62c4-bb07-000000000700} ProcessId: 2240 Image: C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe ImageLoaded: C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe FileVersion: 103.0.1264.44 Description: Microsoft Edge Product: Microsoft Edge Company: Microsoft Corporation OriginalFileName: msedge.exe Hashes: SHA1=5E59A39774D1CB3CE0DE1B2CE3AD7937D5781BCC,MD5=C44E9B2D5143B2CB2018760736CC8158,SHA256=0F8BD0FBC1D6BE6647EACC4DD43CE31946D2030E7483B958D5082297885ACB55,IMPHASH=7BA3ECF05DE3D46FFCF8A\u2026"
+    }
+  ]
+}

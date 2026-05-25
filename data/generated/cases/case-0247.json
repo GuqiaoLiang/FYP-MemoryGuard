@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0247",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.57",
+  "findings": [
+    {
+      "id": "f0247_0",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:05.649 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 5388 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-41a0-5f9a-2d36-000000000700} TargetProcessId: 13264 TargetImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess: 0x2000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\system32\\twinui.dll+72a89|C:\\windows\\SYSTEM32\\ntdll.dll+30729|C:\\windows\\SYSTEM32\\ntdll.dll+345b4|C:\\windows\\System32\\KERNEL32\u2026"
+    },
+    {
+      "id": "f0247_1",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:01.071 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 11428 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-cd82-5f9f-f949-000000000700} TargetProcessId: 10668 TargetImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\Windows\\System32\\appresolver.dll+221c5|C:\\Windows\\System32\\appresolver.dll+1edcc|C:\\Windows\\System32\\appresolver.dll+1ecb7|C:\\windows\u2026"
+    },
+    {
+      "id": "f0247_2",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:01.071 SourceProcessGUID: {39e4a257-f1b3-5f8b-a700-000000000700} SourceProcessId: 1072 SourceThreadId: 4688 SourceImage: C:\\windows\\Explorer.EXE TargetProcessGUID: {39e4a257-cd82-5f9f-f949-000000000700} TargetProcessId: 10668 TargetImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe GrantedAccess: 0x2000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\System32\\KERNELBASE.dll+305fe|C:\\windows\\system32\\twinui.dll+783a3|C:\\windows\\system32\\twinui.dll+1780b|C:\\windows\\system32\\twinui.dll+1734c|C:\\windows\\system32\\twinui\u2026"
+    },
+    {
+      "id": "f0247_3",
+      "content": "EventID=10 Technique=T1059.001 Process accessed: RuleName: - UtcTime: 2020-11-02 09:13:04.993 SourceProcessGUID: {39e4a257-f132-5f8b-1000-000000000700} SourceProcessId: 944 SourceThreadId: 1060 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {39e4a257-f247-5f8b-d300-000000000700} TargetProcessId: 4368 TargetImage: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c584|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+37ea0|C:\\windows\\SYSTEM32\\ps\u2026"
+    }
+  ]
+}

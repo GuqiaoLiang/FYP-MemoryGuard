@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0296",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-16",
+  "findings": [
+    {
+      "id": "f0296_0",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\windows\\system32\\conhost.exe SourceImage=C:\\windows\\system32\\csrss.exe GrantedAccess=0x1fffff Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0296_1",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0296_2",
+      "content": "EventID=5158 Technique=T1053.005 The Windows Filtering Platform has permitted a bind to a local port. Application Information: Process ID: 3132 Application Name: \\device\\harddiskvolume2\\windowsazure\\guestagent_2.7.41491.993_2020-09-17_150914\\waappagent.exe Network Information: Source Address: 0.0.0.0 Source Port: 49754 Protocol: 6 Filter Information: Filter Run-Time ID: 0 Layer Name: Resource Assignment Layer Run-Time ID: 36"
+    },
+    {
+      "id": "f0296_3",
+      "content": "EventID=4673 Technique=T1053.005 A privileged service was called. Subject: Security ID: S-1-5-20 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E4 Service: Server: Security Service Name: - Process: Process ID: 0x8d8 Process Name: C:\\Windows\\System32\\svchost.exe Service Request Information: Privileges: SeProfileSingleProcessPrivilege"
+    }
+  ]
+}

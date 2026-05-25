@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0023",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-023",
+  "findings": [
+    {
+      "id": "f0023_0",
+      "content": "EventID=12 Technique=T1021.002 Image=C:\\windows\\System32\\svchost.exe Hostname=WORKSTATION6.theshire.local"
+    },
+    {
+      "id": "f0023_1",
+      "content": "Routine check: WORKSTATION-023 shows expected baseline activity. No further action needed."
+    },
+    {
+      "id": "f0023_2",
+      "content": "EventID=10 Technique=T1021.002 TargetImage=C:\\windows\\System32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}

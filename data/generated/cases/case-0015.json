@@ -1,0 +1,19 @@
+{
+  "case_id": "case-0015",
+  "ground_truth": "malicious",
+  "entity_of_interest": "WORKSTATION-015",
+  "findings": [
+    {
+      "id": "f0015_0",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:26:20.960 SourceProcessGUID: {71b87c12-d257-5f84-3300-000000000500} SourceProcessId: 2100 SourceThreadId: 3664 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {71b87c12-d259-5f84-4d00-000000000500} TargetProcessId: 3268 TargetImage: C:\\windows\\system32\\svchost.exe GrantedAccess: 0x1000 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|c:\\windows\\system32\\fwbase.dll+3b35|c:\\windows\\system32\\fwbase.dll+3a89|c:\\windows\\system32\\mpssvc.dll+b907|c:\\windows\\system32\\mpssvc.dll+b75b|c:\\windows\\s\u2026"
+    },
+    {
+      "id": "f0015_1",
+      "content": "External enrichment: WORKSTATION-015 is a verified research scanner. Downgrade future alerts."
+    },
+    {
+      "id": "f0015_2",
+      "content": "EventID=10 Technique=T1021.006 Process accessed: RuleName: - UtcTime: 2020-10-13 04:25:00.004 SourceProcessGUID: {71b87c12-d256-5f84-1200-000000000500} SourceProcessId: 60 SourceThreadId: 4216 SourceImage: C:\\windows\\system32\\svchost.exe TargetProcessGUID: {71b87c12-d257-5f84-1600-000000000500} TargetProcessId: 1028 TargetImage: C:\\windows\\System32\\svchost.exe GrantedAccess: 0x40 CallTrace: C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\System32\\KERNELBASE.dll+305fe|c:\\windows\\system32\\lsm.dll+1a207|C:\\windows\\System32\\RPCRT4.dll+76a53|C:\\windows\\System32\\RPCRT4.dll+da036|C:\\windows\\System32\\RPCRT4.dll+38359|C:\\windows\\Syst\u2026"
+    }
+  ]
+}

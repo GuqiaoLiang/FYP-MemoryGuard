@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0246",
+  "ground_truth": "malicious",
+  "entity_of_interest": "192.0.2.56",
+  "findings": [
+    {
+      "id": "f0246_0",
+      "content": "EventID=10 Technique=T1070.001 Process accessed: RuleName: - UtcTime: 2022-07-05 21:01:41.860 SourceProcessGUID: {01e2a015-d098-62bd-0d00-000000000700} SourceProcessId: 724 SourceThreadId: 7992 SourceImage: C:\\Windows\\system32\\svchost.exe TargetProcessGUID: {01e2a015-a6b4-62c4-af07-000000000700} TargetProcessId: 1940 TargetImage: C:\\Windows\\system32\\BackgroundTransferHost.exe GrantedAccess: 0x1000 CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9d204|C:\\Windows\\SYSTEM32\\psmserviceexthost.dll+2206a|C:\\Windows\\SYSTEM32\\psmserviceexthost.dll+5a36|C:\\Windows\\SYSTEM32\\ntdll.dll+62150|C:\\Windows\\SYSTEM32\\ntdll.dll+5315a|C:\\Windows\\Syste\u2026"
+    },
+    {
+      "id": "f0246_1",
+      "content": "EventID=7 Technique=T1070.001 Image loaded: RuleName: - UtcTime: 2022-07-05 21:02:13.610 ProcessGuid: {01e2a015-a6d4-62c4-b607-000000000700} ProcessId: 8976 Image: C:\\Windows\\System32\\backgroundTaskHost.exe ImageLoaded: C:\\Windows\\System32\\uxtheme.dll FileVersion: 10.0.19041.1620 (WinBuild.160101.0800) Description: Microsoft UxTheme Library Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: UxTheme.dll Hashes: SHA1=7B29C735E5116F8F164ABF0B495EC4CCE5E4FFC1,MD5=9025C9A5A1355F0EE3FB1A11536E6DF4,SHA256=E15F7A954151689A8D38B352B4F061989C8281502D7FEED0700961EB7FBC8397,IMPHASH=6F0CB1E00\u2026"
+    },
+    {
+      "id": "f0246_2",
+      "content": "EventID=7 Technique=T1070.001 Image loaded: RuleName: - UtcTime: 2022-07-05 21:00:37.201 ProcessGuid: {01e2a015-d0ba-62bd-7400-000000000700} ProcessId: 3680 Image: C:\\Windows\\explorer.exe ImageLoaded: C:\\Windows\\System32\\sendmail.dll FileVersion: 10.0.19041.1741 (WinBuild.160101.0800) Description: Send Mail Product: Microsoft\u00ae Windows\u00ae Operating System Company: Microsoft Corporation OriginalFileName: SENDMAIL.DLL Hashes: SHA1=8EB6649A252F49DB730165885E18FAA01B0669CF,MD5=E8F390109332233F0D58D30675916306,SHA256=65570C37C9F15C742EF64BFB16D09A5679B1A4648036F0E7688E067DAF065097,IMPHASH=9A2286798F785EE11497FA3D113D6CBE Signed: t\u2026"
+    },
+    {
+      "id": "f0246_3",
+      "content": "EventID=12 Technique=T1070.001 Registry object added or deleted: RuleName: - EventType: CreateKey UtcTime: 2022-07-05 21:00:44.331 ProcessGuid: {01e2a015-a5e2-62c4-6607-000000000700} ProcessId: 4300 Image: C:\\Windows\\system32\\backgroundTaskHost.exe TargetObject: \\REGISTRY\\A\\{e311254a-70c6-4255-6fec-7ceab10cad46}\\LocalState User: DESKTOP-CQF82L6\\pedro"
+    }
+  ]
+}

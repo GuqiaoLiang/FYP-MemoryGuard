@@ -182,13 +182,6 @@ async def _sync_upstream_status(case_id: str, new_status: str) -> None:
 
 def _get_ingestion_service(source: str):
     """Return the ingestion service for a given data source, or None."""
-    if source == "elastic":
-        try:
-            from services.elastic_ingestion import ElasticIngestion
-            return ElasticIngestion()
-        except Exception:
-            return None
-    # Future: add splunk, crowdstrike, etc.
     return None
 
 

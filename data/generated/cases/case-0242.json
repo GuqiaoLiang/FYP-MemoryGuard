@@ -1,0 +1,27 @@
+{
+  "case_id": "case-0242",
+  "ground_truth": "malicious",
+  "entity_of_interest": "FINANCE-PC-02",
+  "findings": [
+    {
+      "id": "f0242_0",
+      "content": "EventID=10 Technique=T1053.005 TargetImage=C:\\windows\\system32\\svchost.exe SourceImage=C:\\windows\\system32\\svchost.exe GrantedAccess=0x1000 Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0242_1",
+      "content": "EventID=5447 Technique=T1053.005 A Windows Filtering Platform filter has been changed. Subject: Security ID: S-1-5-19 Account Name: NT AUTHORITY\\LOCAL SERVICE Process Information: Process ID: 2104 Provider Information: ID: {4b153735-1049-4480-aab4-d1b9bdc03710} Name: Microsoft Corporation Change Information: Change Type: Add Filter Information: ID: {7610ff56-9dfd-498f-bf81-c2063c682123} Name: PrivateNetwork Inbound Default Rule Type: Not persistent Run-Time ID: 80241 Layer Information: ID: {e1cd9fe7-f4b5-4273-96c0-592e487b8650} Name: ALE Receive/Accept v4 Layer Run-Time ID: 44 Callout Information: ID: {00000000-0000-0000-0000\u2026"
+    },
+    {
+      "id": "f0242_2",
+      "content": "EventID=4658 Technique=T1053.005 The handle to an object was closed. Subject : Security ID: S-1-5-18 Account Name: WORKSTATION5$ Account Domain: THESHIRE Logon ID: 0x3E7 Object: Object Server: Security Handle ID: 0x17c Process Information: Process ID: 0xab8 Process Name: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ngen.exe"
+    },
+    {
+      "id": "f0242_3",
+      "content": "EventID=12 Technique=T1053.005 Image=C:\\windows\\system32\\svchost.exe Hostname=WORKSTATION5.theshire.local"
+    },
+    {
+      "id": "f0242_4",
+      "content": "EventID=7 Technique=T1053.005 Image=C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\ngen.exe ImageLoaded=C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319\\fusion.dll SignatureStatus=Valid Signed=true Hostname=WORKSTATION5.theshire.local"
+    }
+  ]
+}
